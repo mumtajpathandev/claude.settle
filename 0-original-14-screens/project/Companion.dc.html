@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask Settle companion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button,input{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.pulse{animation:p 2s ease-in-out infinite}
+@keyframes p{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.25);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.rm *{animation:none!important;transition:none!important}
+</style>
+</helmet>
+<div class="{{ rootClass }}" style="{{ themeStyle }}color:var(--ink);isolation:isolate;width:390px;height:844px;box-sizing:border-box;background:radial-gradient(900px 520px at 10% -8%,var(--glow),transparent 70%),radial-gradient(760px 520px at 100% 0%,var(--glow2),transparent 70%),var(--bg);display:flex;flex-direction:column;overflow:hidden">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 16px 8px">
+<a href="Mobile.dc.html" aria-label="Back" style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--panel);border:1px solid var(--line)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<div style="text-align:center"><div style="font-family:Newsreader,Georgia,serif;font-size:calc(21px*var(--fs))">Ask Settle</div><div style="font-size:calc(12px*var(--fs));color:var(--muted)">An AI companion · here any time</div></div>
+<a href="Safety.dc.html" aria-label="Need a person now? Open safety" style="display:flex;align-items:center;justify-content:center;gap:6px;min-width:48px;height:48px;padding:0 12px;border-radius:999px;background:var(--t2);color:var(--danger);text-decoration:none;font-size:calc(12px*var(--fs));font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>Help</a>
+</header>
+
+<div role="group" aria-label="How would you like to use this time" style="display:flex;gap:8px;padding:8px 16px;overflow-x:auto">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="5">
+<button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;font-size:calc(14px*var(--fs));font-weight:500;border:1.5px solid {{ m.bd }};background:{{ m.bg }};color:{{ m.fg }}">{{ m.label }}</button>
+</sc-for>
+</div>
+
+<main style="flex:1;min-height:0;overflow-y:auto;padding:8px 16px 12px;display:flex;flex-direction:column;gap:14px">
+<div style="align-self:center;padding:6px 14px;border-radius:999px;background:var(--brand-soft);font-size:calc(12px*var(--fs));color:var(--brand)">Picking up from your Today page</div>
+<div style="max-width:300px;padding:16px 18px;border-radius:22px 22px 22px 6px;background:var(--panel);border:1px solid var(--line);font-size:calc(15px*var(--fs));line-height:1.55">{{ opening }}</div>
+<sc-if value="{{ listening }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px"><div style="position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center"><span class="pulse" style="position:absolute;inset:0;border-radius:50%;background:var(--brand)"></span><span style="width:40px;height:40px;border-radius:50%;background:var(--brand)"></span></div><div style="font-size:calc(14px*var(--fs));color:var(--ink2)">Listening. Tap the microphone to stop.</div></div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{starters}}" as="s" hint-placeholder-count="3"><button style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--edge);background:var(--brand-soft);color:var(--ink);font-size:calc(14px*var(--fs));font-weight:500;text-align:left">{{ s }}</button></sc-for>
+</div>
+</main>
+
+<footer style="padding:10px 16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:8px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--panel);border:1px solid var(--edge)">
+<label for="ask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Settle</label>
+<input id="ask" placeholder="Say it in your own words" style="flex:1;min-width:0;border:0;background:transparent;font-size:calc(16px*var(--fs));min-height:44px;color:var(--ink)">
+<button onClick="{{ toggleMic }}" aria-pressed="{{ listening }}" aria-label="Speak instead" style="width:48px;height:48px;border-radius:50%;border:1.5px solid var(--brand);background:{{ micBg }};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ micFg }}" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+<button aria-label="Send" style="width:48px;height:48px;border-radius:50%;border:0;background:var(--brand);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--on-brand)" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.4"><span>I'm an AI, not a replacement for professional or emergency care.</span><a href="Night.dc.html" style="flex:0 0 auto;min-height:44px;display:flex;align-items:center;color:var(--brand);font-weight:600;text-decoration:none">Night mode</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dawn","Lotus","Moonlight","Forest","Ocean","Ember"],"default":"Dawn","section":"Theme"},"accent":{"editor":"color","default":"","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+thDef(){const p=this.props||{};return{theme:p.theme||"Dawn",accent:p.accent||"",mode:"light",size:"M",rm:false};}
+thSet(o){const th=Object.assign({},this.state.th,o);this.setState({th:th});try{localStorage.setItem("settle.theme",JSON.stringify(th));}catch(e){}}
+componentDidMount(){try{const s=JSON.parse(localStorage.getItem("settle.theme")||"null");if(s&&s.theme)this.setState({th:Object.assign(this.thDef(),s)});}catch(e){}}
+componentDidUpdate(q){if(q.theme!==this.props.theme||q.accent!==this.props.accent){const o={};if(this.props.theme)o.theme=this.props.theme;o.accent=this.props.accent||"";this.thSet(o);}}
+thVars(th){
+const P={
+Dawn:{bg:"#FAF4E8",bg2:"#F3EADA",panel:"#FFFCF6",ink:"#23302B",muted:"#566159",line:"#E8DDC8",brand:"#2F5D58",acc:"#C99A4B",t:["#DDEBE3","#F6DFCF","#DCE8EC","#E8E1F0","#F5E7BF"],dk:"#13201F",ns:"#2F5D58"},
+Lotus:{bg:"#FBF1F0",bg2:"#F5E4E4",panel:"#FFFAF9",ink:"#33232E",muted:"#6A5560",line:"#EBD7D8",brand:"#6B3A5E",acc:"#C9889B",t:["#F4DCE0","#F6E3D0","#E6DDF0","#DDE8EC","#F3E6C3"],dk:"#1F1420",ns:"#6B3A5E"},
+Moonlight:{d:1,bg:"#12142B",bg2:"#0D0F22",panel:"#1C1F3D",ink:"#ECEAF7",muted:"#A9ADCB",line:"#2E3260",brand:"#C9CCEB",acc:"#E3C887",t:["#232C55","#33294B","#1F3550","#2F2B58","#3B3550"],ns:"#2A2E66"},
+Forest:{bg:"#EEF1E8",bg2:"#E3E9DA",panel:"#F8FAF4",ink:"#1D2B21",muted:"#4F5E52",line:"#D3DBC8",brand:"#2C5A3A",acc:"#A8A55A",t:["#DCE8D2","#EEE2CC","#D6E6E0","#E4E3D2","#EDE6BD"],dk:"#101A13",ns:"#2C5A3A"},
+Ocean:{bg:"#EDF4F6",bg2:"#E0ECF0",panel:"#F8FCFD",ink:"#17303A",muted:"#4A6068",line:"#CFE0E5",brand:"#1F5F7A",acc:"#5FAFBE",t:["#D6EBEF","#E8E3F2","#DDEBF5","#DCEDE3","#F0E8CF"],dk:"#0E1D26",ns:"#1F5F7A"},
+Ember:{bg:"#F8EEE5",bg2:"#F0E0D2",panel:"#FFF9F3",ink:"#33231C",muted:"#6A5247",line:"#E8D3C2",brand:"#9A4A2A",acc:"#D9923F",t:["#F6DCCB","#F3E6C3","#EEDDE0","#E6E3D2","#F2D9C4"],dk:"#1F1410",ns:"#8A4326"}
+};
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mx=(a,b,t)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+const Lm=c=>{const r=hx(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,b)=>{const p=Lm(a),q=Lm(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const fit=(c,bs,dk,min)=>{let x=c,i=0;while(i++<40&&Math.min(...bs(x).map(b=>cr(x,b)))<min)x=mx(x,dk?"#FFFFFF":"#000000",.06);return x;};
+const base=P[th.theme]||P.Dawn;
+let dark=!!base.d;
+if(!dark&&th.mode==="dark")dark=true;
+if(!dark&&th.mode==="auto"){try{dark=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}}
+let p=base;
+if(dark&&!base.d){const k=base.dk,W="#FFFFFF",ink=mx(base.bg,W,.7);p={bg:k,bg2:mx(k,"#000000",.35),panel:mx(k,W,.07),ink:ink,muted:mx(ink,k,.3),line:mx(k,W,.16),brand:mx(base.brand,W,.55),acc:mx(base.acc,W,.1),t:base.t.map(c=>mx(c,k,.78)),ns:base.ns};}
+const acc=/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent.toLowerCase():"";
+const soft=b=>mx(b,p.panel,dark?.78:.86);
+const tAll=[p.panel,p.bg,p.bg2].concat(p.t);
+const glow=mx(acc||p.acc,p.bg,dark?.86:.7),glow2=mx(p.t[3],p.bg,.4);
+const sf=b=>tAll.concat([soft(b),glow,glow2]);
+const brand=fit(acc||p.brand,b=>sf(b).concat([soft(b)]),dark,4.5);
+const muted=fit(p.muted,()=>tAll.concat([soft(brand),glow,glow2]),dark,4.5);
+const ink=fit(p.ink,()=>tAll.concat([soft(brand),glow,glow2]),dark,7);
+const pk=c=>[p.panel,p.bg,ink,"#FFFFFF","#0B0F14"].find(x=>cr(x,c)>=4.5)||(cr("#FFFFFF",c)>cr("#0B0F14",c)?"#FFFFFF":"#0B0F14");
+let edge=p.line,e=0;while(e<=1&&Math.min(cr(edge,p.panel),cr(edge,p.bg))<3){e+=.04;edge=mx(p.panel,ink,e);}
+const dgr=fit(dark?"#F2A58F":"#8A3A27",()=>[p.panel,p.bg,p.t[1]],dark,4.5);
+const ns=acc||p.ns,nink="#F4F1EA",nf=c=>fit(c,()=>[nink],false,9);
+const n2=nf(mx(ns,"#000000",.52)),n1=nf(mx(ns,"#000000",.8)),n0=nf(mx(ns,"#000000",.86));
+const nmuted=fit(mx(nink,n2,.3),()=>[n0,n1,n2],true,4.5);
+const nacc=mx(ns,"#FFFFFF",.6);
+let nline=mx(n2,nink,.3),q=0;while(q++<20&&Math.min(cr(nline,n0),cr(nline,n1))<3)nline=mx(nline,nink,.1);
+const v={"--bg":p.bg,"--bg2":p.bg2,"--panel":p.panel,"--ink":ink,"--ink2":mx(ink,muted,.45),"--muted":muted,"--line":p.line,"--edge":edge,
+"--brand":brand,"--on-brand":pk(brand),"--brand-soft":soft(brand),"--accent":acc||p.acc,
+"--t1":p.t[0],"--t2":p.t[1],"--t3":p.t[2],"--t4":p.t[3],"--t5":p.t[4],
+"--danger":dgr,"--danger-bg":dgr,"--on-danger":pk(dgr),
+"--glow":glow,"--glow2":glow2,
+"--hero":"linear-gradient(160deg,"+p.t[0]+","+p.t[3]+")",
+"--orb":"radial-gradient(circle at 35% 30%,"+mx(p.panel,"#FFFFFF",.4)+","+mx(acc||p.acc,p.panel,.45)+" 60%,"+mx(brand,p.panel,.35)+")",
+"--shadow":dark?"#00000066":ink+"2E",
+"--nbg0":n0,"--nbg1":n1,"--nbg2":n2,"--nink":nink,"--nmuted":nmuted,"--nline":nline,"--nacc":nacc,"--nglass":"#FFFFFF1F","--nwarm":"#F2D7C7",
+"--moon":"radial-gradient(circle at 35% 30%,#EDE7D3,#B9B79F 65%,#7E8571)",
+"--fs":({S:.92,M:1,L:1.15,XL:1.3})[th.size]||1};
+return v;
+}
+thStyle(){const th=this.state.th,v=this.thVars(th);let s="";for(const k in v)s+=k+":"+v[k]+";";return s;}
+thClass(){return this.state.th.rm?"rm":"";}
+
+constructor(p){super(p);this.state={th:this.thDef(),mode:0,mic:false};}
+renderVals(){
+const s=this.state;
+const M=[["Listen","I'm here. Tell me what's on your mind, as much or as little as you like. I won't rush you.",["Today was a lot","I can't switch off","Just want company"]],
+["Reflect","Let's look at it gently together. What's been taking up the most room in your head lately?",["What matters most?","I feel stuck","Something good happened"]],
+["Practise","Would a short practice help? I can guide you through something small and you can stop any time.",["3-minute breath","Release tension","Ground me"]],
+["Learn","Pick a thread and I'll start with the short version, then go deeper if you like.",["How sleep works","Handling stress","Building habits"]],
+["Plan","Let's make one small, kind next step. What would feel doable today?",["Sort my week","One thing, not ten","Plan some rest"]]];
+return{themeStyle:this.thStyle(),rootClass:this.thClass(),
+modes:M.map((m,i)=>({label:m[0],on:s.mode===i,bg:s.mode===i?"var(--brand)":"var(--panel)",fg:s.mode===i?"var(--on-brand)":"var(--ink)",bd:s.mode===i?"var(--brand)":"var(--edge)",pick:()=>this.setState({mode:i})})),
+opening:M[s.mode][1],starters:M[s.mode][2],
+listening:s.mic,micBg:s.mic?"var(--brand)":"transparent",micFg:s.mic?"var(--on-brand)":"var(--brand)",toggleMic:()=>this.setState({mic:!s.mic})
+};
+}
+}
+</script>
+</body>
+</html>

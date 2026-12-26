@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settle onboarding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/*@css*/
+body{margin:0}
+.root,.root *{box-sizing:border-box}
+.root{--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--r-sm:16px;--r-md:24px;--r-lg:34px;font-family:var(--sans);font-size:var(--f-md);line-height:1.55;color:var(--ink);background:var(--bg);position:relative;isolation:isolate;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+:where(.root a){color:inherit}
+:where(.root button){font:inherit;color:inherit;cursor:pointer}
+.root a:focus-visible,.root button:focus-visible,.root input:focus-visible,.root textarea:focus-visible,.root summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:14px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.amb{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;display:block;border-radius:50%}
+.amb .sun{left:50%;top:-380px;width:1400px;height:1400px;margin-left:-700px;background:radial-gradient(circle,var(--glow2) 0,var(--w1) 26%,transparent 64%);opacity:.9;animation:glowpulse 10s ease-in-out infinite}
+.amb .rose{left:-300px;bottom:-260px;width:980px;height:980px;background:radial-gradient(circle,var(--w2),transparent 66%);opacity:.75}
+.amb .sage{right:-320px;top:38%;width:860px;height:860px;background:radial-gradient(circle,var(--w3),transparent 66%);opacity:.6}
+.amb .rays{left:50%;top:-760px;width:1800px;height:1800px;margin-left:-900px;background:repeating-conic-gradient(var(--glow2) 0 2.5deg,transparent 2.5deg 14deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);opacity:.55;animation:spin 260s linear infinite}
+.top{position:relative;z-index:5;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1440px;margin:0 auto;padding:28px clamp(20px,4vw,56px) 8px}
+.logo{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:.01em;text-decoration:none;line-height:1}
+.logo svg{width:38px;height:38px}
+.tr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);font-size:var(--f-sm);font-weight:500;text-decoration:none;transition:background .25s,transform .25s}
+.pill:hover{background:var(--panel);transform:translateY(-1px)}
+.pill.ibtn{width:44px;padding:0;justify-content:center}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--glow2)}
+.page{position:relative;z-index:2;width:100%;flex:1 0 auto;max-width:1440px;margin:0 auto;padding:12px clamp(20px,4vw,56px) 170px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--hi),0 30px 60px -34px var(--shadow);border-radius:var(--r-lg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 26px 50px -36px var(--shadow)}
+.h1{font-family:var(--serif);font-weight:500;font-size:var(--f-4xl);line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.h1 em,.h2 em{font-style:italic;color:var(--gold-ink)}
+.h2{font-family:var(--serif);font-weight:600;font-size:var(--f-2xl);line-height:1.1;margin:0;text-wrap:balance}
+.h3{font-family:var(--serif);font-weight:600;font-size:var(--f-xl);line-height:1.15;margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--f-xs);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-ink);margin:0}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--glow2)}
+.lede{font-size:var(--f-lg);color:var(--ink2);margin:0;max-width:60ch;text-wrap:pretty}
+.cap{font-size:var(--f-sm);color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;border:0;font-family:var(--sans);font-size:var(--f-md);font-weight:600;letter-spacing:.01em;text-decoration:none;cursor:pointer;color:var(--on-accent);background:linear-gradient(180deg,var(--accent-hi),var(--accent) 60%,var(--accent-lo));box-shadow:0 14px 34px -12px var(--glow),inset 0 1px 0 var(--hi);transition:transform .25s ease,box-shadow .25s ease,filter .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 22px 44px -12px var(--glow),inset 0 1px 0 var(--hi);filter:saturate(1.1)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.btn.ghost:hover{background:var(--brand-soft);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.btn.sm{min-height:44px;padding:0 22px;font-size:var(--f-sm)}
+.btn.warn{background:var(--danger);color:var(--on-danger);box-shadow:none}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--edge);background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:var(--f-sm);font-weight:500;cursor:pointer;text-decoration:none;transition:background .25s,color .25s,transform .25s,box-shadow .25s,border-color .25s}
+.chip:hover{border-color:var(--brand);transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:0 12px 26px -14px var(--brand)}
+.sw{position:relative;flex:none;width:76px;height:44px;border-radius:999px;border:1.5px solid var(--edge);background:var(--bg2);padding:0;cursor:pointer;transition:background .3s,border-color .3s}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:34px;height:34px;border-radius:50%;background:var(--edge);transition:transform .3s cubic-bezier(.3,.8,.3,1),background .3s}
+.sw[aria-checked="true"]{background:var(--brand);border-color:var(--brand)}
+.sw[aria-checked="true"]::after{background:var(--on-brand);transform:translateX(32px)}
+[dir="rtl"] .sw[aria-checked="true"]::after{transform:translateX(-32px)}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+.field{width:100%;min-height:52px;border-radius:22px;border:1.5px solid var(--edge);background:var(--panel);padding:0 20px;font:inherit;color:var(--ink)}
+textarea.field{padding:16px 20px;line-height:1.5;resize:vertical}
+.field::placeholder{color:var(--muted)}
+.orb{border-radius:50%;background:radial-gradient(circle at 36% 30%,var(--accent-hi),var(--accent) 58%,var(--accent-lo));box-shadow:0 0 0 10px var(--glow2),0 0 60px 8px var(--glow)}
+.rings{border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 26px,var(--ring) 26px 27px);-webkit-mask-image:radial-gradient(circle,#000 28%,transparent 70%);mask-image:radial-gradient(circle,#000 28%,transparent 70%)}
+.dockwrap{position:sticky;bottom:0;height:0;z-index:60;pointer-events:none}
+.dock{pointer-events:auto;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;padding:8px 10px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--glass-edge);box-shadow:0 22px 56px -16px var(--shadow),inset 0 1px 0 var(--hi);white-space:nowrap}
+.dk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:70px;min-height:56px;padding:0 6px;border-radius:999px;color:var(--ink2);text-decoration:none;font-size:var(--f-xs);font-weight:500;transition:background .25s,color .25s,transform .25s}
+.dk:hover{background:var(--brand-soft);color:var(--ink)}
+.dk[aria-current="page"]{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.dk.ask{min-width:96px;padding-top:0;background:none!important}
+.askorb{width:62px;height:62px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;color:var(--on-accent);background:radial-gradient(circle at 36% 30%,var(--accent-hi),var(--accent) 58%,var(--accent-lo));box-shadow:0 0 0 6px var(--glow2),0 12px 34px -4px var(--glow);animation:breathe 7s ease-in-out infinite;transition:transform .25s}
+.dk.ask:hover .askorb{transform:scale(1.08)}
+.dk.ask>span:last-child{margin-bottom:4px}
+.dk.ask[aria-current="page"]{color:var(--brand);font-weight:700}
+@keyframes breathe{0%,100%{transform:scale(.95)}50%{transform:scale(1.04)}}
+@keyframes glowpulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.root *,.root *::before,.root *::after{animation:none!important;transition:none!important}}
+.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}
+.nd{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--hi),0 18px 34px -18px var(--shadow);color:var(--brand);transition:transform .35s cubic-bezier(.3,.8,.3,1),background .3s,color .3s,box-shadow .3s}
+.nd .ic{width:30px;height:30px}
+
+/* R2 craft layer: spacing scale, pressed/selected glow, sheen, petal halo */
+.root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{box-shadow:0 0 0 4px var(--glow2),0 12px 26px -14px var(--brand);font-weight:600}
+.chip:hover{box-shadow:0 10px 22px -16px var(--shadow)}
+.chip[aria-pressed="true"]:hover,.chip[aria-checked="true"]:hover{box-shadow:0 0 0 4px var(--glow2),0 12px 26px -14px var(--brand)}
+.sw:hover{border-color:var(--brand)}
+.sw[aria-checked="true"]{box-shadow:0 0 0 4px var(--glow2)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.ghost):not(.warn)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 32%,color-mix(in srgb,var(--hi) 45%,transparent) 50%,transparent 68%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.btn:not(.ghost):not(.warn):hover::after{transform:translateX(130%)}
+.pill:active,.nd:active{transform:scale(.96)}
+.glass{position:relative}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,var(--hi),transparent 38%);opacity:.5}
+.herohalo::before{content:"";position:absolute;inset:34px;border-radius:50%;background:repeating-conic-gradient(var(--glow2) 0 7deg,transparent 7deg 30deg);-webkit-mask-image:radial-gradient(circle,transparent 40%,#000 42%,#000 60%,transparent 62%);mask-image:radial-gradient(circle,transparent 40%,#000 42%,#000 60%,transparent 62%);animation:spin 180s linear infinite}
+/*@/css*/
+
+.hero{position:relative;display:flex;gap:32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:34px 0 30px}
+.hero .hh{max-width:780px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.herohalo{position:absolute;right:-30px;top:-90px;width:440px;height:440px;pointer-events:none;z-index:0}
+.herohalo .rings{position:absolute;inset:0}
+.herohalo .orb{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;animation:breathe 9s ease-in-out infinite;opacity:.9}
+.sec{margin-top:44px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:var(--f-xs);font-weight:600}
+.tag.gold{background:var(--w1);color:var(--gold-ink)}
+.tag.rose{background:var(--w2);color:var(--rose-ink)}
+.note{font-size:var(--f-sm);color:var(--ink2);margin:0;padding:14px 18px;border-radius:20px;background:var(--w1);display:flex;gap:12px;align-items:flex-start}
+.cols{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.divider{height:1px;background:var(--line);border:0;margin:0}
+.phone{height:844px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.phone .scroll{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:0 16px 150px;scrollbar-width:none}
+.phone .scroll::-webkit-scrollbar{display:none}
+.phone .ptop{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;gap:8px}
+.phone .amb .sun{top:-560px}
+.phone .amb .rays{top:-860px}
+.phone .amb .rose{bottom:-420px}
+.phone .amb .sage{display:none}
+.phone .dockwrap{position:absolute;left:0;right:0;bottom:0}
+.phone .dock{bottom:18px;padding:8px}
+.phone .dk{min-width:60px}
+.phone .dk.ask{min-width:84px}
+.phone .h1{font-size:min(var(--f-3xl),42px)}
+.phone .logo{font-size:30px}
+.phone .logo svg{width:32px;height:32px}
+
+
+.ob{position:relative;z-index:2;flex:1;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 20px 60px}
+.obtop{position:absolute;top:0;left:0;right:0;margin:0 auto;width:100%;max-width:1328px;display:flex;align-items:center;justify-content:space-between;padding:28px clamp(20px,4vw,56px) 0}
+.obstage{position:relative;width:100%;max-width:820px}
+.obrings{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-550px 0 0 -550px;pointer-events:none}
+.obcard{position:relative;padding:40px 52px 32px;min-height:600px;display:flex;flex-direction:column;border-radius:44px}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.prog i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--brand);display:block;transition:background .4s,box-shadow .4s}
+.prog i.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--glow2)}
+.prog i.done{background:var(--brand)}
+.obcard h1{font-family:var(--serif);font-weight:500;font-size:var(--f-3xl);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lab{font-size:var(--f-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin:26px 0 12px}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 18px}
+.twin .chip{flex-direction:column;align-items:flex-start;justify-content:center;min-height:104px;border-radius:28px;padding:18px 24px;text-align:start;gap:4px;font-size:var(--f-lg);font-weight:600}
+.twin .chip small{font-size:var(--f-sm);font-weight:400}
+.obnav{margin-top:auto;padding-top:34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.gf .lab,.obcard .lab{display:block}
+.gf .lab{margin:22px 0 10px}
+.skip{font-weight:600;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+
+
+/* R3 accessibility, inclusive-state and RTL layer */
+.logo{min-height:44px}
+.root [tabindex="0"]:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:14px}
+.skipnav{position:absolute;inset-inline-start:12px;top:-90px;z-index:300;padding:12px 20px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-weight:600;text-decoration:none;font-size:var(--f-sm)}
+.skipnav:focus{top:12px}
+.chip[aria-pressed="true"]::before,.chip[aria-checked="true"]::before{content:"";flex:none;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-2px);margin-inline-end:4px}
+.sw::before{content:"Off";position:absolute;top:50%;inset-inline-end:11px;transform:translateY(-50%);font-size:var(--f-xs);font-weight:700;color:var(--ink2);letter-spacing:.02em}
+.sw[aria-checked="true"]::before{content:"On";inset-inline-end:auto;inset-inline-start:13px;color:var(--on-brand)}
+.root[dir="rtl"]{--serif:"Noto Naskh Arabic","Amiri","Geeza Pro",Georgia,serif;--sans:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65}
+.root[dir="rtl"] *{letter-spacing:0!important;text-transform:none!important}
+.root[dir="rtl"] em{font-style:normal}
+@media (forced-colors:active){.chip[aria-pressed="true"],.chip[aria-checked="true"],.stone[aria-pressed="true"],.dk[aria-current="page"],.lopt[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}.sw[aria-checked="true"]{outline:2px solid Highlight}}
+@media (max-width:640px){.root:not(.phone) .dock{max-width:calc(100% - 8px)}.root:not(.phone) .dk{min-width:0;flex:1 1 0;padding:0 2px;font-size:11px}.root:not(.phone) .dk.ask{min-width:68px}}
+.root[dir="rtl"] .h1 em,.root[dir="rtl"] .h2 em{display:block}
+</style>
+</helmet>
+<div class="root {{ rootClass }}" dir="{{ dirAttr }}" lang="{{ langAttr }}" style="{{ themeStyle }}">
+<a class="skipnav" href="#main">{{ dk.skip }}</a>
+<div class="amb" aria-hidden="true"><i class="rays"></i><i class="sun"></i><i class="rose"></i><i class="sage"></i></div>
+<div class="ob">
+<div class="obtop"><a class="logo" href="Main.dc.html" aria-label="Settle"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7.5" style="fill:var(--accent)"/><circle cx="20" cy="20" r="12.5" style="fill:none;stroke:var(--brand);stroke-width:1.4"/><path d="M5 20a15 15 0 0 1 4-10.2M35 20a15 15 0 0 1-4 10.2" style="fill:none;stroke:var(--gold-ink);stroke-width:1.4;stroke-linecap:round"/></svg>settle</a><span class="cap" aria-live="polite">{{ stepText }}</span></div>
+<div class="obstage"><div class="obrings rings" aria-hidden="true"></div>
+<main id="main" class="glass obcard">
+<div class="prog" aria-hidden="true"><i class="{{ d1 }}"></i><i class="{{ d2 }}"></i><i class="{{ d3 }}"></i><i class="{{ d4 }}"></i><i class="{{ d5 }}"></i></div>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}"><div><h1>Welcome. <em style="color:var(--gold-ink)">Let's make this comfortable.</em></h1>
+<div class="lab" id="lg">Language</div><div class="row" role="group" aria-labelledby="lg"><button class="chip" onClick="{{ lang0.pick }}" aria-pressed="{{ lang0.on }}">{{ lang0.label }}</button><button class="chip" onClick="{{ lang1.pick }}" aria-pressed="{{ lang1.on }}">{{ lang1.label }}</button><button class="chip" onClick="{{ lang2.pick }}" aria-pressed="{{ lang2.on }}">{{ lang2.label }}</button><button class="chip" onClick="{{ lang3.pick }}" aria-pressed="{{ lang3.on }}">{{ lang3.label }}</button><button class="chip" onClick="{{ lang4.pick }}" aria-pressed="{{ lang4.on }}">{{ lang4.label }}</button></div>
+<div class="lab" id="tz">Text size</div><div class="row" role="group" aria-labelledby="tz"><button class="chip" onClick="{{ sz0.pick }}" aria-pressed="{{ sz0.on }}">{{ sz0.label }}</button><button class="chip" onClick="{{ sz1.pick }}" aria-pressed="{{ sz1.on }}">{{ sz1.label }}</button><button class="chip" onClick="{{ sz2.pick }}" aria-pressed="{{ sz2.on }}">{{ sz2.label }}</button></div></div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div><h1>What brings you here?</h1><p class="lede">Pick any, or none. You can change this later.</p>
+<div class="row" role="group" aria-label="Interests" style="margin-top:22px"><button class="chip" onClick="{{ it0.pick }}" aria-pressed="{{ it0.on }}">{{ it0.label }}</button><button class="chip" onClick="{{ it1.pick }}" aria-pressed="{{ it1.on }}">{{ it1.label }}</button><button class="chip" onClick="{{ it2.pick }}" aria-pressed="{{ it2.on }}">{{ it2.label }}</button><button class="chip" onClick="{{ it3.pick }}" aria-pressed="{{ it3.on }}">{{ it3.label }}</button><button class="chip" onClick="{{ it4.pick }}" aria-pressed="{{ it4.on }}">{{ it4.label }}</button><button class="chip" onClick="{{ it5.pick }}" aria-pressed="{{ it5.on }}">{{ it5.label }}</button><button class="chip" onClick="{{ it6.pick }}" aria-pressed="{{ it6.on }}">{{ it6.label }}</button><button class="chip" onClick="{{ it7.pick }}" aria-pressed="{{ it7.on }}">{{ it7.label }}</button><button class="chip" onClick="{{ it8.pick }}" aria-pressed="{{ it8.on }}">{{ it8.label }}</button><button class="chip" onClick="{{ it9.pick }}" aria-pressed="{{ it9.on }}">{{ it9.label }}</button></div>
+<div class="lab" id="dp">How deep would you like to go?</div><div class="row" role="group" aria-labelledby="dp"><button class="chip" onClick="{{ dp0.pick }}" aria-pressed="{{ dp0.on }}">{{ dp0.label }}</button><button class="chip" onClick="{{ dp1.pick }}" aria-pressed="{{ dp1.on }}">{{ dp1.label }}</button><button class="chip" onClick="{{ dp2.pick }}" aria-pressed="{{ dp2.on }}">{{ dp2.label }}</button></div></div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div><h1>Make your Guide <em style="color:var(--gold-ink)">your own.</em></h1><p class="lede" style="font-size:var(--f-md)">Choose a name, a voice and how much stillness they bring. Skip it and your Guide is Settle, with a warm, plain voice. Always an AI, and always yours to change.</p><div style="margin-top:14px"><div class="gf"><label class="lab" for="gnm" style="margin-top:0;display:block">Their name</label><input class="field" id="gnm" maxlength="24" placeholder="Settle" value="{{ nameVal }}" onInput="{{ onName }}" style="max-width:360px"><p class="cap" style="margin:6px 0 0">Anything you like. Leave it blank and your Guide is simply Settle.</p>
+<span class="lab" id="gnmg">Gender</span><div class="row" role="group" aria-labelledby="gnmg"><sc-for list="{{apgg}}" as="z" hint-placeholder-count="4"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div>
+<span class="lab" id="gnmx">Spiritual register</span><div class="row" role="group" aria-labelledby="gnmx"><sc-for list="{{apgx}}" as="z" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><p class="cap" style="margin:6px 0 0">How much meaning and stillness the Guide brings to breathing and meditation. Secular keeps it plain; none of it is ever pressed on you.</p>
+<span class="lab" id="gnmv">Voice</span><div role="group" aria-labelledby="gnmv" style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{apgv}}" as="v" hint-placeholder-count="3"><div class="row" style="gap:8px"><button class="chip" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}" style="min-width:150px">{{ v.label }}</button><button class="btn sm ghost" onClick="{{ v.toggle }}">{{ v.playLabel }}</button></div></sc-for></div><p class="cap" style="margin:6px 0 0" role="status">Voice samples are placeholders in this prototype; no audio plays. Your Guide is always an AI and will say so.</p></div></div></div></sc-if>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><div><h1>How would you like your Guide to <em style="color:var(--gold-ink)">work with you?</em></h1><p class="lede" style="font-size:var(--f-md)">The Guide is an AI. Choose what feels right, or skip and keep the gentle defaults. You can change any of this later, with no penalty.</p>
+<div class="lab" id="a1" style="margin-top:20px">Coaching style</div><div class="row" role="group" aria-labelledby="a1"><sc-for list="{{apgi}}" as="z" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><p class="cap" style="margin-top:8px">{{ giDesc }}</p>
+<div class="lab" id="a2" style="margin-top:20px">Traditional wisdom (Ayurveda, Chinese medicine, sound and more)</div><div class="row" role="group" aria-labelledby="a2"><sc-for list="{{apgl}}" as="z" hint-placeholder-count="2"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><p class="cap" style="margin-top:8px">Always marked as tradition, never as medical advice. Trying anything is your choice.</p>
+<div class="lab" id="a3" style="margin-top:20px">Questions to get to know you</div><div class="row" role="group" aria-labelledby="a3"><sc-for list="{{apgs}}" as="z" hint-placeholder-count="2"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div>
+<div class="lab" id="a4" style="margin-top:20px">Check-ins</div><div class="row" role="group" aria-labelledby="a4"><sc-for list="{{apgr}}" as="z" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div>
+<p class="cap" style="margin-top:14px">Skipping keeps the gentlest defaults: Gentle, traditions left out, questions only when you ask, and check-ins only when you open Settle. Nothing here is required.</p></div></sc-if>
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}"><div><h1>Should Settle remember things for you?</h1><p class="lede">If you say yes, the Guide can remember what you approve, so you don't repeat yourself. You can see, edit, export or erase it any time. If you say no, everything still works.</p>
+<div class="twin" role="group" aria-label="Memory choice"><button class="chip" onClick="{{ memOff }}" aria-pressed="{{ offOn }}">Keep memory off<small>Everything still works</small></button><button class="chip" onClick="{{ memOn }}" aria-pressed="{{ onOn }}">Turn on memory<small>Only what you approve</small></button></div>
+<p class="cap">Reminders and app connections are separate, and off until you choose.</p></div></sc-if>
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div class="orb" style="width:84px;height:84px;margin:6px 0 18px;animation:breathe 8s ease-in-out infinite" aria-hidden="true"></div><h1>You're all set. <em style="color:var(--gold-ink)">Take a breath.</em></h1><p class="lede">Memory is {{ memWord }}. {{ gName }} will start {{ giWord }}, with traditions {{ lensWord }} and questions {{ qWord }}. Nothing else is switched on. You can change any of this in Privacy and settings.</p><a class="btn" href="Main.dc.html" style="margin-top:14px">Begin gently</a></div></sc-if>
+<sc-if value="{{ nav }}" hint-placeholder-val="{{ true }}"><div class="obnav"><button class="btn ghost sm" onClick="{{ back }}">Back</button><span class="sp"></span><a class="skip" href="Main.dc.html">Skip for now</a><button class="btn" onClick="{{ next }}">Continue</button></div></sc-if>
+</main></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dawn","Rosewater","Dusk"],"default":"Dawn","section":"Theme"},"accent":{"editor":"color","default":"","section":"Theme"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+//@theme
+thP(){return{
+Dawn:{bg:"#FBF4E6",bg2:"#F5E7CB",panel:"#FFFBF3",ink:"#1B3639",ink2:"#33555A",muted:"#455E60",accent:"#F0A92E",onAccent:"#1B3639",brand:"#1F5A5E",onBrand:"#FFFBF3",gold:"#F6C453",goldInk:"#7A4E00",rose:"#F2A9A0",roseInk:"#8C3A3A",w:["#FBE3A8","#F8CFC6","#CFE5DC","#E8D9EE","#FCD9B0"],line:"#E9DABB",edge:"#8E8261",danger:"#8F2F22",onDanger:"#FFFBF3",n:["#0E1E21","#15292D","#1D3A3F"],nink:"#F7ECD7",nmuted:"#C3CFC8",nacc:"#F6C453",nline:"#6F9197",dark:0,shadow:"#1B363930"},
+Rosewater:{bg:"#FCEFEE",bg2:"#F7DDDE",panel:"#FFF8F7",ink:"#3A1D36",ink2:"#59365A",muted:"#6B4C63",accent:"#EE97AC",onAccent:"#3A1D36",brand:"#6A2B5C",onBrand:"#FFF8F7",gold:"#EFB874",goldInk:"#7C4A12",rose:"#F4B3C2",roseInk:"#8A2E52",w:["#FADADF","#F7D2C4","#E9DCF0","#FBE6C8","#D9E7E6"],line:"#EFD3D6",edge:"#946F83",danger:"#8C2A2E",onDanger:"#FFF8F7",n:["#1E1020","#2B1830","#3A2142"],nink:"#FBEAEA",nmuted:"#D9BFCB",nacc:"#F2B8C6",nline:"#8D6D96",dark:0,shadow:"#3A1D3630"},
+Dusk:{bg:"#1C1416",bg2:"#140E10",panel:"#2A1F22",ink:"#F7EBDD",ink2:"#E3D0BD",muted:"#CDB8A7",accent:"#F2B462",onAccent:"#2A1810",brand:"#F6CF92",onBrand:"#2A1810",gold:"#F6C453",goldInk:"#F2C27A",rose:"#E8A0A0",roseInk:"#F0B0AE",w:["#4A3620","#4A2A30","#2D3F3E","#3B2D45","#4A3326"],line:"#3E2F33",edge:"#8A7571",danger:"#F2A58F",onDanger:"#2A1810",n:["#150F11","#1D1518","#2A2024"],nink:"#F7EBDD",nmuted:"#C9B3A2",nacc:"#F6C453",nline:"#857276",dark:1,shadow:"#00000066"}};}
+thDef(){const p=this.props||{};return{theme:p.theme||"Dawn",accent:p.accent||"",size:"M",rm:false,lang:"English"};}
+thSet(o){const th=Object.assign({},this.state.th,o);this.setState({th:th});try{localStorage.setItem("settle.theme.A",JSON.stringify(th));}catch(e){}}
+componentDidMount(){try{const s=JSON.parse(localStorage.getItem("settle.theme.A")||"null");if(s&&s.theme)this.setState({th:Object.assign(this.thDef(),s)});}catch(e){}try{this._sf=e=>{if(e.key==="settle.theme.A"&&e.newValue){try{this.setState({th:Object.assign(this.thDef(),JSON.parse(e.newValue))});}catch(x){}}};window.addEventListener("storage",this._sf);}catch(e){}}
+componentWillUnmount(){try{window.removeEventListener("storage",this._sf);}catch(e){}}
+componentDidUpdate(q){if(q.theme!==this.props.theme||q.accent!==this.props.accent){const o={};if(this.props.theme)o.theme=this.props.theme;o.accent=this.props.accent||"";this.thSet(o);}}
+thVars(th){
+const P=this.thP(),b=P[th.theme]||P.Dawn,dark=!!b.dark;
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mx=(a,c,t)=>{const x=hx(a),y=hx(c);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+const Lm=c=>{const r=hx(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,c)=>{const p=Lm(a),q=Lm(c);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const fit=(c,bgs,toLight,min)=>{let x=c,i=0;while(i++<60&&Math.min(...bgs.map(g=>cr(x,g)))<min)x=mx(x,toLight?"#FFFFFF":"#000000",.05);return x;};
+const W="#FFFFFF",K="#000000";
+const soft=c=>mx(c,b.panel,dark?.78:.86);
+let hiOf=c=>mx(c,W,dark?.35:.55),loOf=c=>mx(c,K,.15);
+let a=b.accent,brand=b.brand,gold=b.gold,goldInk=b.goldInk,onA=b.onAccent,onB=b.onBrand;
+const cu=/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent.toLowerCase():"";
+const surf=[b.bg,b.bg2,b.panel].concat(b.w);
+if(cu){a=cu;brand=fit(a,surf,dark,4.5);for(let q=0;q<4;q++)brand=fit(brand,surf.concat([soft(brand)]),dark,4.5);goldInk=brand;gold=mx(a,W,.3);
+const hi2=c=>mx(c,W,.12);
+let a1=a,n1=0;while(n1++<40&&cr(K,loOf(a1))<4.5)a1=mx(a1,W,.04);
+let a2=a,n2=0;while(n2++<40&&cr(W,hi2(a2))<4.5)a2=mx(a2,K,.04);
+if(n1<=n2){a=a1;onA=K;}else{a=a2;onA=W;hiOf=hi2;}
+onB=[b.panel,b.ink,K,W].find(x=>cr(x,brand)>=4.5)||K;}
+const k=({S:.92,M:1,L:1.15,XL:1.3})[th.size]||1,f=n=>(Math.round(n*k*10)/10)+"px";
+return{"--bg":b.bg,"--bg2":b.bg2,"--panel":b.panel,"--ink":b.ink,"--ink2":b.ink2,"--muted":b.muted,"--line":b.line,"--edge":b.edge,
+"--accent":a,"--accent-hi":hiOf(a),"--accent-lo":loOf(a),"--on-accent":onA,"--brand":brand,"--on-brand":onB,"--brand-soft":soft(brand),
+"--gold":gold,"--gold-ink":goldInk,"--rose":b.rose,"--rose-ink":b.roseInk,"--w1":b.w[0],"--w2":b.w[1],"--w3":b.w[2],"--w4":b.w[3],"--w5":b.w[4],
+"--danger":b.danger,"--on-danger":b.onDanger,
+"--glass":b.panel+(dark?"C4":"CC"),"--glass-edge":dark?"#FFFFFF26":mx(b.line,W,.25),"--hi":dark?"#FFFFFF1F":"#FFFFFFE6",
+"--glow":a+"73","--glow2":mx(a,b.bg,.62)+"66","--ring":mx(a,b.bg,.35)+"88","--shadow":b.shadow,
+"--n0":b.n[0],"--n1":b.n[1],"--n2":b.n[2],"--nink":b.nink,"--nmuted":b.nmuted,"--nacc":b.nacc,"--nline":b.nline,
+"--f-xs":f(13),"--f-sm":f(14.5),"--f-md":f(16.5),"--f-lg":f(18.5),"--f-xl":f(24),"--f-2xl":f(32),"--f-3xl":f(42),"--f-4xl":f(56),"--f-5xl":f(72)};}
+thStyle(){const v=this.thVars(this.state.th);let s="";for(const k in v)s+=k+":"+v[k]+";";return s;}
+thVals(){const th=this.state.th;const DK={"English": {"c": "en", "nav": "Main", "skip": "Skip to main content", "today": "Today", "practice": "Practice", "learn": "Learn", "ask": "Ask Settle", "growth": "Growth", "circles": "Circles", "experts": "Experts", "more": "More"}, "Español": {"c": "es", "nav": "Principal", "skip": "Saltar al contenido principal", "today": "Hoy", "practice": "Práctica", "learn": "Aprender", "ask": "Ask Settle", "growth": "Crecer", "circles": "Círculos", "experts": "Expertos", "more": "Más"}, "Français": {"c": "fr", "nav": "Principale", "skip": "Aller au contenu principal", "today": "Aujourd'hui", "practice": "Pratique", "learn": "Apprendre", "ask": "Ask Settle", "growth": "Évolution", "circles": "Cercles", "experts": "Experts", "more": "Plus"}, "Deutsch": {"c": "de", "nav": "Hauptnavigation", "skip": "Zum Hauptinhalt springen", "today": "Heute", "practice": "Praxis", "learn": "Lernen", "ask": "Ask Settle", "growth": "Wachstum", "circles": "Kreise", "experts": "Experten", "more": "Mehr"}, "العربية": {"c": "ar", "nav": "التنقل الرئيسي", "skip": "انتقل إلى المحتوى الرئيسي", "today": "اليوم", "practice": "الممارسة", "learn": "التعلّم", "ask": "Ask Settle", "growth": "النمو", "circles": "الدوائر", "experts": "الخبراء", "more": "المزيد"}},dk=DK[th.lang]||DK.English;return{themeStyle:this.thStyle(),rootClass:(th.rm?"rm":"")+(th.size==="XL"?" bigtext":""),dirAttr:th.lang==="العربية"?"rtl":"ltr",langAttr:dk.c,dk:dk};}
+thPanel(){const th=this.state.th,P=this.thP(),cur=P[th.theme]||P.Dawn,Z=[["S","Small"],["M","Default"],["L","Large"],["XL","Largest"]];
+return{presets:Object.keys(P).map(n=>({name:n,on:th.theme===n,s1:P[n].bg,s2:P[n].accent,s3:P[n].brand,pick:()=>this.thSet({theme:n})})),
+accentVal:/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent:cur.accent,hasAccent:!!th.accent,onAccent:e=>this.thSet({accent:e.target.value}),clearAccent:()=>this.thSet({accent:""}),
+sizes:Z.map(z=>({label:z[1],on:th.size===z[0],pick:()=>this.thSet({size:z[0]})})),rmOn:!!th.rm,rmPick:()=>this.thSet({rm:!th.rm}),
+langs:["English","Español","Français","Deutsch","العربية"].map(l=>({label:l,on:th.lang===l,pick:()=>this.thSet({lang:l})}))};}
+//@/theme
+apDef(){return{gi:"Gentle",gl:"off",gs:"ask",gr:"open",gg:"none",gv:"Warm",gx:"secular"};}
+apPanel(explicit){const th=this.state.th,D=this.apDef();const cur=k=>explicit?th[k]:(th[k]||D[k]);
+const mk=(k,opts)=>opts.map(o=>({label:o[1],on:cur(k)===o[0],pick:()=>this.thSet({[k]:o[0]})}));
+const desc={Gentle:"Soft nudges and plenty of room. Nothing is pushed.",Steady:"Clear, kind suggestions, and a check on how it went.",Firm:"Direct and accountable. Pushes back kindly, never shames."};
+return{gi:mk("gi",[["Gentle","Gentle"],["Steady","Steady"],["Firm","Firm"]]),gl:mk("gl",[["on","Show them, always labelled"],["off","Leave them out"]]),gs:mk("gs",[["on","Suggest as we go"],["ask","Only when I ask"],["off","Never"]]),gr:mk("gr",[["open","When I open Settle"],["weekly","Weekly"],["daily","Daily, gently"]]),giDesc:desc[cur("gi")||"Gentle"],giName:th.gi||"Gentle",gg:mk("gg",[["fem","Feminine"],["masc","Masculine"],["neutral","Neutral"],["none","No preference"]]),gx:mk("gx",[["secular","Secular"],["gentle","Gentle-spiritual"],["deep","Deeply contemplative"]]),
+gv:["Warm","Clear","Low and slow"].map(v=>({label:v,on:cur("gv")===v,pick:()=>this.thSet({gv:v}),playing:this.state.vp===v,toggle:()=>this.setState({vp:this.state.vp===v?"":v}),playLabel:this.state.vp===v?"Stop sample":"Play sample"})),
+nameVal:th.gn||"",onName:e=>this.thSet({gn:String(e.target.value).slice(0,24)}),guideName:th.gn||"Settle",resetGuide:()=>this.thSet({gn:"",gg:"",gv:"",gx:""}),lensOn:(th.gl||"off")==="on",intakeOn:(th.gs||"ask")==="on",intakeMode:th.gs||"ask",resetAp:()=>this.thSet({gi:"",gl:"",gs:"",gr:""})};}
+constructor(p){super(p);this.state=Object.assign({th:this.thDef()},{vp:"",step:1,i:{},d:"Some depth",mem:false});}
+renderVals(){
+const s=this.state;
+const th=s.th;
+const L=["English","Español","Français","Deutsch","العربية"],Z=[["Default","M"],["Larger","L"],["Largest","XL"]];
+const I=["Calm","Nourish","Move","Grow","Connect","Learn","Create","Purpose","Soar","Life design"],D=["Light touch","Some depth","Go deep"];
+const ap=this.apPanel(true);ap.nameVal=th.gn||"";const o=Object.assign(this.thVals(),{apgg:ap.gg,apgx:ap.gx,apgv:ap.gv,nameVal:ap.nameVal,onName:ap.onName,apgi:ap.gi,apgl:ap.gl,apgs:ap.gs,apgr:ap.gr,giDesc:th.gi?ap.giDesc:"If you skip, the Guide starts gentle.",stepText:s.step<6?"Step "+s.step+" of 5 · skip any time":"Done",s1:s.step===1,s2:s.step===2,s3:s.step===3,s4:s.step===4,s5:s.step===5,s6:s.step===6,nav:s.step<6,
+d1:s.step>1?"done":"on",d2:s.step>2?"done":(s.step===2?"on":""),d3:s.step>3?"done":(s.step===3?"on":""),d4:s.step>4?"done":(s.step===4?"on":""),d5:s.step>5?"done":(s.step===5?"on":""),
+offOn:!s.mem,onOn:s.mem,memOff:()=>this.setState({mem:false}),memOn:()=>this.setState({mem:true}),memWord:s.mem?"on":"off",giWord:(th.gi||"Gentle").toLowerCase(),lensWord:(th.gl||"off")==="on"?"shown and always labelled":"left out",qWord:({on:"as we go",ask:"only when you ask",off:"never"})[th.gs||"ask"],gName:th.gn||"Your Guide",
+back:()=>this.setState({step:Math.max(1,s.step-1)}),next:()=>this.setState({step:Math.min(6,s.step+1)})});
+L.forEach((l,k)=>{o["lang"+k]={label:l,on:th.lang===l,pick:()=>this.thSet({lang:l})};});
+Z.forEach((z,k)=>{o["sz"+k]={label:z[0],on:th.size===z[1],pick:()=>this.thSet({size:z[1]})};});
+I.forEach((x,k)=>{o["it"+k]={label:x,on:!!s.i[x],pick:()=>this.setState({i:Object.assign({},this.state.i,{[x]:!this.state.i[x]})})};});
+D.forEach((x,k)=>{o["dp"+k]={label:x,on:s.d===x,pick:()=>this.setState({d:x})};});
+return o;
+}
+}
+</script>
+</body>
+</html>

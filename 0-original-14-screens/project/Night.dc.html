@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settle night mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--nacc);outline-offset:3px}
+.moon{animation:m 12s ease-in-out infinite}
+@keyframes m{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.moon{animation:none}}
+.rm *{animation:none!important;transition:none!important}
+</style>
+</helmet>
+<div class="{{ rootClass }}" style="{{ themeStyle }}color:var(--ink);isolation:isolate;width:390px;height:844px;box-sizing:border-box;background:var(--nbg0);color:var(--nink);display:flex;flex-direction:column;padding:20px 24px 28px;overflow:hidden">
+<header style="display:flex;justify-content:space-between;align-items:center">
+<a href="Companion.dc.html" aria-label="Leave night mode" style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--nglass);color:var(--nink);text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--nink)" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<span style="font-size:calc(13px*var(--fs));color:var(--nmuted)">Night mode · dimmed</span>
+<a href="Safety.dc.html" style="min-height:48px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--nglass);color:var(--nwarm);text-decoration:none;font-size:calc(13px*var(--fs));font-weight:600">Need a person?</a>
+</header>
+
+<main style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+<div class="moon" style="width:84px;height:84px;border-radius:50%;background:var(--moon)"></div>
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:calc(32px*var(--fs));line-height:1.2">Still up?<br>That's okay.</h1>
+<p style="margin:0;font-size:calc(15px*var(--fs));line-height:1.6;color:var(--nmuted);max-width:290px">Quiet mode is on: shorter replies, no new topics, nothing to finish.</p>
+</div>
+
+<div role="group" aria-label="What would help right now" style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:56px;padding:0 20px;border-radius:20px;text-align:left;font-size:calc(16px*var(--fs));border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:var(--nink)">{{ o.label }}</button>
+</sc-for>
+</div>
+
+<div role="status" aria-live="polite" style="min-height:92px;padding:18px 20px;border-radius:20px;background:var(--nglass);font-size:calc(16px*var(--fs));line-height:1.6;color:var(--nink)">{{ reply }}</div>
+</main>
+
+<footer style="display:flex;flex-direction:column;gap:12px;align-items:center">
+<a href="Breathe.dc.html" style="display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:52px;border-radius:999px;background:var(--nink);color:var(--nbg0);text-decoration:none;font-size:calc(16px*var(--fs));font-weight:600">Begin a slow wind-down</a>
+<div style="font-size:calc(12px*var(--fs));color:var(--nmuted);text-align:center;line-height:1.5">Tonight's chat isn't kept unless you choose to keep it.</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dawn","Lotus","Moonlight","Forest","Ocean","Ember"],"default":"Dawn","section":"Theme"},"accent":{"editor":"color","default":"","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+thDef(){const p=this.props||{};return{theme:p.theme||"Dawn",accent:p.accent||"",mode:"light",size:"M",rm:false};}
+thSet(o){const th=Object.assign({},this.state.th,o);this.setState({th:th});try{localStorage.setItem("settle.theme",JSON.stringify(th));}catch(e){}}
+componentDidMount(){try{const s=JSON.parse(localStorage.getItem("settle.theme")||"null");if(s&&s.theme)this.setState({th:Object.assign(this.thDef(),s)});}catch(e){}}
+componentDidUpdate(q){if(q.theme!==this.props.theme||q.accent!==this.props.accent){const o={};if(this.props.theme)o.theme=this.props.theme;o.accent=this.props.accent||"";this.thSet(o);}}
+thVars(th){
+const P={
+Dawn:{bg:"#FAF4E8",bg2:"#F3EADA",panel:"#FFFCF6",ink:"#23302B",muted:"#566159",line:"#E8DDC8",brand:"#2F5D58",acc:"#C99A4B",t:["#DDEBE3","#F6DFCF","#DCE8EC","#E8E1F0","#F5E7BF"],dk:"#13201F",ns:"#2F5D58"},
+Lotus:{bg:"#FBF1F0",bg2:"#F5E4E4",panel:"#FFFAF9",ink:"#33232E",muted:"#6A5560",line:"#EBD7D8",brand:"#6B3A5E",acc:"#C9889B",t:["#F4DCE0","#F6E3D0","#E6DDF0","#DDE8EC","#F3E6C3"],dk:"#1F1420",ns:"#6B3A5E"},
+Moonlight:{d:1,bg:"#12142B",bg2:"#0D0F22",panel:"#1C1F3D",ink:"#ECEAF7",muted:"#A9ADCB",line:"#2E3260",brand:"#C9CCEB",acc:"#E3C887",t:["#232C55","#33294B","#1F3550","#2F2B58","#3B3550"],ns:"#2A2E66"},
+Forest:{bg:"#EEF1E8",bg2:"#E3E9DA",panel:"#F8FAF4",ink:"#1D2B21",muted:"#4F5E52",line:"#D3DBC8",brand:"#2C5A3A",acc:"#A8A55A",t:["#DCE8D2","#EEE2CC","#D6E6E0","#E4E3D2","#EDE6BD"],dk:"#101A13",ns:"#2C5A3A"},
+Ocean:{bg:"#EDF4F6",bg2:"#E0ECF0",panel:"#F8FCFD",ink:"#17303A",muted:"#4A6068",line:"#CFE0E5",brand:"#1F5F7A",acc:"#5FAFBE",t:["#D6EBEF","#E8E3F2","#DDEBF5","#DCEDE3","#F0E8CF"],dk:"#0E1D26",ns:"#1F5F7A"},
+Ember:{bg:"#F8EEE5",bg2:"#F0E0D2",panel:"#FFF9F3",ink:"#33231C",muted:"#6A5247",line:"#E8D3C2",brand:"#9A4A2A",acc:"#D9923F",t:["#F6DCCB","#F3E6C3","#EEDDE0","#E6E3D2","#F2D9C4"],dk:"#1F1410",ns:"#8A4326"}
+};
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mx=(a,b,t)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+const Lm=c=>{const r=hx(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,b)=>{const p=Lm(a),q=Lm(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const fit=(c,bs,dk,min)=>{let x=c,i=0;while(i++<40&&Math.min(...bs(x).map(b=>cr(x,b)))<min)x=mx(x,dk?"#FFFFFF":"#000000",.06);return x;};
+const base=P[th.theme]||P.Dawn;
+let dark=!!base.d;
+if(!dark&&th.mode==="dark")dark=true;
+if(!dark&&th.mode==="auto"){try{dark=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}}
+let p=base;
+if(dark&&!base.d){const k=base.dk,W="#FFFFFF",ink=mx(base.bg,W,.7);p={bg:k,bg2:mx(k,"#000000",.35),panel:mx(k,W,.07),ink:ink,muted:mx(ink,k,.3),line:mx(k,W,.16),brand:mx(base.brand,W,.55),acc:mx(base.acc,W,.1),t:base.t.map(c=>mx(c,k,.78)),ns:base.ns};}
+const acc=/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent.toLowerCase():"";
+const soft=b=>mx(b,p.panel,dark?.78:.86);
+const tAll=[p.panel,p.bg,p.bg2].concat(p.t);
+const glow=mx(acc||p.acc,p.bg,dark?.86:.7),glow2=mx(p.t[3],p.bg,.4);
+const sf=b=>tAll.concat([soft(b),glow,glow2]);
+const brand=fit(acc||p.brand,b=>sf(b).concat([soft(b)]),dark,4.5);
+const muted=fit(p.muted,()=>tAll.concat([soft(brand),glow,glow2]),dark,4.5);
+const ink=fit(p.ink,()=>tAll.concat([soft(brand),glow,glow2]),dark,7);
+const pk=c=>[p.panel,p.bg,ink,"#FFFFFF","#0B0F14"].find(x=>cr(x,c)>=4.5)||(cr("#FFFFFF",c)>cr("#0B0F14",c)?"#FFFFFF":"#0B0F14");
+let edge=p.line,e=0;while(e<=1&&Math.min(cr(edge,p.panel),cr(edge,p.bg))<3){e+=.04;edge=mx(p.panel,ink,e);}
+const dgr=fit(dark?"#F2A58F":"#8A3A27",()=>[p.panel,p.bg,p.t[1]],dark,4.5);
+const ns=acc||p.ns,nink="#F4F1EA",nf=c=>fit(c,()=>[nink],false,9);
+const n2=nf(mx(ns,"#000000",.52)),n1=nf(mx(ns,"#000000",.8)),n0=nf(mx(ns,"#000000",.86));
+const nmuted=fit(mx(nink,n2,.3),()=>[n0,n1,n2],true,4.5);
+const nacc=mx(ns,"#FFFFFF",.6);
+let nline=mx(n2,nink,.3),q=0;while(q++<20&&Math.min(cr(nline,n0),cr(nline,n1))<3)nline=mx(nline,nink,.1);
+const v={"--bg":p.bg,"--bg2":p.bg2,"--panel":p.panel,"--ink":ink,"--ink2":mx(ink,muted,.45),"--muted":muted,"--line":p.line,"--edge":edge,
+"--brand":brand,"--on-brand":pk(brand),"--brand-soft":soft(brand),"--accent":acc||p.acc,
+"--t1":p.t[0],"--t2":p.t[1],"--t3":p.t[2],"--t4":p.t[3],"--t5":p.t[4],
+"--danger":dgr,"--danger-bg":dgr,"--on-danger":pk(dgr),
+"--glow":glow,"--glow2":glow2,
+"--hero":"linear-gradient(160deg,"+p.t[0]+","+p.t[3]+")",
+"--orb":"radial-gradient(circle at 35% 30%,"+mx(p.panel,"#FFFFFF",.4)+","+mx(acc||p.acc,p.panel,.45)+" 60%,"+mx(brand,p.panel,.35)+")",
+"--shadow":dark?"#00000066":ink+"2E",
+"--nbg0":n0,"--nbg1":n1,"--nbg2":n2,"--nink":nink,"--nmuted":nmuted,"--nline":nline,"--nacc":nacc,"--nglass":"#FFFFFF1F","--nwarm":"#F2D7C7",
+"--moon":"radial-gradient(circle at 35% 30%,#EDE7D3,#B9B79F 65%,#7E8571)",
+"--fs":({S:.92,M:1,L:1.15,XL:1.3})[th.size]||1};
+return v;
+}
+thStyle(){const th=this.state.th,v=this.thVars(th);let s="";for(const k in v)s+=k+":"+v[k]+";";return s;}
+thClass(){return this.state.th.rm?"rm":"";}
+
+constructor(p){super(p);this.state={th:this.thDef(),o:-1};}
+renderVals(){
+const s=this.state;
+const O=[["Wind down together","Let's slow everything down. Soft light, slow breath, nothing to solve. I'll stay with you."],["Just talk, quietly","I'm listening. Say it however it comes out. We can keep it short."],["Help me sleep","We'll keep this simple: lights low, shoulders loose, and a slow breath out. Want a gentle sleep practice?"]];
+return{themeStyle:this.thStyle(),rootClass:this.thClass(),
+opts:O.map((o,i)=>({label:o[0],on:s.o===i,bg:s.o===i?"var(--nbg1)":"transparent",bd:s.o===i?"var(--nacc)":"var(--nline)",pick:()=>this.setState({o:i})})),
+reply:s.o<0?"Choose what would feel kindest right now. There's no wrong answer.":O[s.o][1]
+};
+}
+}
+</script>
+</body>
+</html>

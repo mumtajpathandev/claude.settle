@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settle theme and appearance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.rm *{animation:none!important;transition:none!important}
+</style>
+</helmet>
+<div class="{{ rootClass }}" style="{{ themeStyle }}color:var(--ink);isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:1040px;background:radial-gradient(900px 520px at 10% -8%,var(--glow),transparent 70%),radial-gradient(760px 520px at 100% 0%,var(--glow2),transparent 70%),var(--bg)"><svg aria-hidden="true" viewBox="0 0 200 200" fill="none" style="position:absolute;top:-150px;inset-inline-end:-150px;width:560px;height:560px;z-index:-1;pointer-events:none;opacity:0.55;stroke:var(--accent);stroke-width:.35"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="46"/><circle cx="100" cy="100" r="20"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(0 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(45 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(90 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(135 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(180 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(225 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(270 100 100)"/><ellipse cx="100" cy="66" rx="11" ry="34" transform="rotate(315 100 100)"/></svg>
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:32px 56px 0">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)"><span style="width:26px;height:26px;border-radius:50%;background:var(--orb)"></span><span style="font-family:Newsreader,Georgia,serif;font-size:calc(26px*var(--fs));letter-spacing:-.01em">settle</span></a>
+<nav aria-label="Theme page" style="display:flex;gap:8px;flex-wrap:wrap"><a href="Settings.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);text-decoration:none;font-size:calc(14px*var(--fs));font-weight:500">Back to settings</a><a href="Main.dc.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--brand);color:var(--on-brand);text-decoration:none;font-size:calc(14px*var(--fs));font-weight:500">See it on Today</a></nav>
+</header>
+<main style="padding:24px 56px 64px;display:flex;flex-direction:column;gap:28px">
+<div><h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:calc(44px*var(--fs));line-height:1.1;letter-spacing:-.015em">Make Settle yours</h1>
+<p style="margin:10px 0 0;font-size:calc(17px*var(--fs));line-height:1.55;color:var(--muted);max-width:640px">Six calm palettes, or your own accent. Whatever you choose, text keeps a comfortable contrast, and your choice follows you across every screen.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:1 1 400px;max-width:480px">
+<section aria-labelledby="ap-h" style="box-sizing:border-box;padding:28px;border-radius:28px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px">
+<div><h2 id="ap-h" style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:calc(26px*var(--fs))">Appearance</h2>
+<p style="margin:6px 0 0;font-size:calc(14px*var(--fs));line-height:1.5;color:var(--muted)">Choose the light that feels like you. It is saved on this device only.</p></div>
+<div role="radiogroup" aria-label="Colour theme" style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
+<button role="radio" aria-checked="{{ p.on }}" onClick="{{ p.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:92px;min-height:44px;box-sizing:border-box;padding:12px 8px;border-radius:20px;border:2px solid {{ p.bd }};background:{{ p.bg }};color:var(--ink);font-size:calc(13px*var(--fs));font-weight:{{ p.fw }}"><span style="width:44px;height:44px;border-radius:50%;background:{{ p.grad }};box-shadow:inset 0 0 0 1px var(--edge)"></span><span style="display:flex;align-items:center;gap:4px">{{ p.name }}<sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></sc-if></span></button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<label for="acc" style="font-size:calc(15px*var(--fs));font-weight:500">Custom accent</label>
+<input id="acc" type="color" value="{{ accentVal }}" onChange="{{ onAccent }}" style="width:64px;height:44px;padding:3px;border:1.5px solid var(--edge);border-radius:14px;background:var(--panel);cursor:pointer">
+<sc-if value="{{ hasAccent }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAccent }}" style="min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font-size:calc(14px*var(--fs));font-weight:500;font-family:inherit;cursor:pointer">Back to preset colours</button></sc-if>
+</div>
+<div style="font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted);margin-top:-8px">Buttons and text colours adjust themselves so words stay easy to read.</div>
+<div><div id="md-l" style="font-size:calc(14px*var(--fs));color:var(--muted);margin-bottom:8px">Brightness</div>
+<div role="group" aria-labelledby="md-l" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{modes}}" as="m" hint-placeholder-count="3"><button onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height:44px;padding:0 18px;border-radius:999px;font-size:calc(14px*var(--fs));font-weight:{{ m.fw }};font-family:inherit;cursor:pointer;border:1.5px solid {{ m.bd }};background:{{ m.bg }};color:var(--ink)">{{ m.label }}</button></sc-for></div>
+<div role="status" style="font-size:calc(13px*var(--fs));line-height:1.5;color:var(--muted);margin-top:8px">{{ modeNote }}</div></div>
+<div><div id="sz-l" style="font-size:calc(14px*var(--fs));color:var(--muted);margin-bottom:8px">Text size</div>
+<div role="group" aria-labelledby="sz-l" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button onClick="{{ z.pick }}" aria-pressed="{{ z.on }}" style="min-height:44px;padding:0 18px;border-radius:999px;font-size:calc(14px*var(--fs));font-weight:{{ z.fw }};font-family:inherit;cursor:pointer;border:1.5px solid {{ z.bd }};background:{{ z.bg }};color:var(--ink)">{{ z.label }}</button></sc-for></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div><div style="font-size:calc(15px*var(--fs));font-weight:500">Reduce motion</div><div style="font-size:calc(13px*var(--fs));color:var(--muted);line-height:1.5">Stills the breathing orb and soft transitions.</div></div>
+<button onClick="{{ rmPick }}" role="switch" aria-checked="{{ rmOn }}" aria-label="Reduce motion" style="flex:0 0 auto;width:56px;height:32px;border-radius:999px;border:0;padding:3px;background:{{ rmBg }};display:flex;justify-content:{{ rmPos }};cursor:pointer"><span style="width:26px;height:26px;border-radius:50%;background:var(--panel);display:block"></span></button></div>
+</section>
+</div>
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<section aria-labelledby="pv-h" style="box-sizing:border-box;padding:32px;border-radius:32px;background:var(--panel);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:28px;position:relative;overflow:hidden;isolation:isolate">
+<svg aria-hidden="true" viewBox="0 0 200 200" fill="none" style="position:absolute;top:-90px;inset-inline-end:-90px;width:340px;height:340px;z-index:-1;pointer-events:none;opacity:.6;stroke:var(--accent);stroke-width:.4"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="30"/></svg>
+<div style="flex:1 1 280px;display:flex;flex-direction:column;gap:14px"><div style="font-size:calc(12px*var(--fs));font-weight:600;letter-spacing:.1em;color:var(--brand)">PREVIEW</div>
+<h2 id="pv-h" style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:calc(32px*var(--fs));line-height:1.2">How are you arriving today?</h2>
+<p style="margin:0;font-size:calc(15px*var(--fs));line-height:1.55;color:var(--muted)">Choose what is closest. Nothing is saved.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:calc(15px*var(--fs));font-weight:500">Calm</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--edge);color:var(--ink);font-size:calc(15px*var(--fs));font-weight:500">Restless</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--brand-soft);color:var(--ink);font-size:calc(15px*var(--fs));font-weight:500">Curious</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><span style="display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:calc(16px*var(--fs));font-weight:500">Begin breathing</span><span style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);font-size:calc(16px*var(--fs));font-weight:500">Write privately</span></div></div>
+<div style="flex:1 1 220px;display:flex;align-items:center;justify-content:center"><div style="width:170px;height:170px;border-radius:50%;background:var(--orb);box-shadow:0 20px 60px var(--shadow)"></div></div>
+<div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px"><span style="flex:1 1 120px;padding:16px;border-radius:20px;background:var(--t1);font-size:calc(13px*var(--fs));font-weight:600;letter-spacing:.08em;color:var(--brand)">CALM</span><span style="flex:1 1 120px;padding:16px;border-radius:20px;background:var(--t2);font-size:calc(13px*var(--fs));font-weight:600;letter-spacing:.08em;color:var(--brand)">NOURISH</span><span style="flex:1 1 120px;padding:16px;border-radius:20px;background:var(--t3);font-size:calc(13px*var(--fs));font-weight:600;letter-spacing:.08em;color:var(--brand)">MOVE</span><span style="flex:1 1 120px;padding:16px;border-radius:20px;background:var(--t4);font-size:calc(13px*var(--fs));font-weight:600;letter-spacing:.08em;color:var(--brand)">GROW</span><span style="flex:1 1 120px;padding:16px;border-radius:20px;background:var(--t5);font-size:calc(13px*var(--fs));font-weight:600;letter-spacing:.08em;color:var(--brand)">CONNECT</span></div>
+<div style="flex:1 1 100%;box-sizing:border-box;padding:22px 26px;border-radius:24px;background:linear-gradient(180deg,var(--nbg1),var(--nbg2));color:var(--nink);display:flex;flex-wrap:wrap;align-items:center;gap:18px"><span style="width:44px;height:44px;border-radius:50%;background:var(--moon);flex:0 0 auto"></span><div style="flex:1 1 200px"><div style="font-family:Newsreader,Georgia,serif;font-size:calc(22px*var(--fs))">Still up? That is okay.</div><div style="font-size:calc(14px*var(--fs));color:var(--nmuted);margin-top:2px">Night and breathing screens use a deeper version of your palette.</div></div></div>
+</section>
+<section aria-labelledby="ct-h" style="box-sizing:border-box;padding:28px;border-radius:28px;background:var(--panel);border:1px solid var(--line)">
+<h2 id="ct-h" style="margin:0 0 4px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:calc(24px*var(--fs))">Contrast, checked live</h2>
+<p style="margin:0 0 16px;font-size:calc(14px*var(--fs));line-height:1.5;color:var(--muted)">Text needs 4.5 to 1 or better. Borders and switches need 3 to 1.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px">
+<sc-for list="{{pairs}}" as="r" hint-placeholder-count="12"><div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid var(--line)"><span style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:52px;height:40px;border-radius:12px;background:{{ r.bg }};color:{{ r.fg }};border:1px solid var(--line);font-family:Newsreader,Georgia,serif;font-size:calc(20px*var(--fs))">Aa</span><div style="flex:1;min-width:0"><div style="font-size:calc(13px*var(--fs));font-weight:500">{{ r.label }}</div><div style="font-size:calc(12px*var(--fs));color:var(--muted)">{{ r.ratio }} to 1 · {{ r.verdict }}</div></div></div></sc-for>
+</div></section>
+</div></div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dawn","Lotus","Moonlight","Forest","Ocean","Ember"],"default":"Dawn","section":"Theme"},"accent":{"editor":"color","default":"","section":"Theme"},"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={th:this.thDef()};}
+thDef(){const p=this.props||{};return{theme:p.theme||"Dawn",accent:p.accent||"",mode:"light",size:"M",rm:false};}
+thSet(o){const th=Object.assign({},this.state.th,o);this.setState({th:th});try{localStorage.setItem("settle.theme",JSON.stringify(th));}catch(e){}}
+componentDidMount(){try{const s=JSON.parse(localStorage.getItem("settle.theme")||"null");if(s&&s.theme)this.setState({th:Object.assign(this.thDef(),s)});}catch(e){}}
+componentDidUpdate(q){if(q.theme!==this.props.theme||q.accent!==this.props.accent){const o={};if(this.props.theme)o.theme=this.props.theme;o.accent=this.props.accent||"";this.thSet(o);}}
+thPanel(){const th=this.state.th,N=["Dawn","Lotus","Moonlight","Forest","Ocean","Ember"],v=this.thVars(th);
+const g=(on)=>({bd:on?"var(--brand)":"var(--edge)",bg:on?"var(--brand-soft)":"var(--panel)",fw:on?"600":"500"});
+return{presets:N.map(n=>{const c=this.thVars({theme:n,mode:"light",accent:"",size:"M"}),on=th.theme===n;return Object.assign({name:n,on:on,grad:"linear-gradient(135deg,"+c["--bg"]+" 0 50%,"+c["--brand"]+" 50% 76%,"+c["--accent"]+" 76% 100%)",pick:()=>this.thSet({theme:n,accent:th.accent})},g(on));}),
+modes:[["light","Light"],["dark","Dark"],["auto","Auto"]].map(m=>Object.assign({label:m[1],on:th.mode===m[0],pick:()=>this.thSet({mode:m[0]})},g(th.mode===m[0]))),
+sizes:[["S","Small"],["M","Default"],["L","Large"],["XL","Largest"]].map(m=>Object.assign({label:m[1],on:th.size===m[0],pick:()=>this.thSet({size:m[0]})},g(th.size===m[0]))),
+accentVal:th.accent||v["--accent"],hasAccent:!!th.accent,onAccent:(e)=>this.thSet({accent:e.target.value}),clearAccent:()=>this.thSet({accent:""}),
+rmOn:!!th.rm,rmPick:()=>this.thSet({rm:!th.rm}),rmBg:th.rm?"var(--brand)":"var(--edge)",rmPos:th.rm?"flex-end":"flex-start",
+modeNote:th.theme==="Moonlight"?"Moonlight is always dark, so Light and Auto do not change it.":"Dark keeps your chosen colours, just softer on the eyes."};}
+thVars(th){
+const P={
+Dawn:{bg:"#FAF4E8",bg2:"#F3EADA",panel:"#FFFCF6",ink:"#23302B",muted:"#566159",line:"#E8DDC8",brand:"#2F5D58",acc:"#C99A4B",t:["#DDEBE3","#F6DFCF","#DCE8EC","#E8E1F0","#F5E7BF"],dk:"#13201F",ns:"#2F5D58"},
+Lotus:{bg:"#FBF1F0",bg2:"#F5E4E4",panel:"#FFFAF9",ink:"#33232E",muted:"#6A5560",line:"#EBD7D8",brand:"#6B3A5E",acc:"#C9889B",t:["#F4DCE0","#F6E3D0","#E6DDF0","#DDE8EC","#F3E6C3"],dk:"#1F1420",ns:"#6B3A5E"},
+Moonlight:{d:1,bg:"#12142B",bg2:"#0D0F22",panel:"#1C1F3D",ink:"#ECEAF7",muted:"#A9ADCB",line:"#2E3260",brand:"#C9CCEB",acc:"#E3C887",t:["#232C55","#33294B","#1F3550","#2F2B58","#3B3550"],ns:"#2A2E66"},
+Forest:{bg:"#EEF1E8",bg2:"#E3E9DA",panel:"#F8FAF4",ink:"#1D2B21",muted:"#4F5E52",line:"#D3DBC8",brand:"#2C5A3A",acc:"#A8A55A",t:["#DCE8D2","#EEE2CC","#D6E6E0","#E4E3D2","#EDE6BD"],dk:"#101A13",ns:"#2C5A3A"},
+Ocean:{bg:"#EDF4F6",bg2:"#E0ECF0",panel:"#F8FCFD",ink:"#17303A",muted:"#4A6068",line:"#CFE0E5",brand:"#1F5F7A",acc:"#5FAFBE",t:["#D6EBEF","#E8E3F2","#DDEBF5","#DCEDE3","#F0E8CF"],dk:"#0E1D26",ns:"#1F5F7A"},
+Ember:{bg:"#F8EEE5",bg2:"#F0E0D2",panel:"#FFF9F3",ink:"#33231C",muted:"#6A5247",line:"#E8D3C2",brand:"#9A4A2A",acc:"#D9923F",t:["#F6DCCB","#F3E6C3","#EEDDE0","#E6E3D2","#F2D9C4"],dk:"#1F1410",ns:"#8A4326"}
+};
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mx=(a,b,t)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+const Lm=c=>{const r=hx(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,b)=>{const p=Lm(a),q=Lm(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const fit=(c,bs,dk,min)=>{let x=c,i=0;while(i++<40&&Math.min(...bs(x).map(b=>cr(x,b)))<min)x=mx(x,dk?"#FFFFFF":"#000000",.06);return x;};
+const base=P[th.theme]||P.Dawn;
+let dark=!!base.d;
+if(!dark&&th.mode==="dark")dark=true;
+if(!dark&&th.mode==="auto"){try{dark=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}}
+let p=base;
+if(dark&&!base.d){const k=base.dk,W="#FFFFFF",ink=mx(base.bg,W,.7);p={bg:k,bg2:mx(k,"#000000",.35),panel:mx(k,W,.07),ink:ink,muted:mx(ink,k,.3),line:mx(k,W,.16),brand:mx(base.brand,W,.55),acc:mx(base.acc,W,.1),t:base.t.map(c=>mx(c,k,.78)),ns:base.ns};}
+const acc=/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent.toLowerCase():"";
+const soft=b=>mx(b,p.panel,dark?.78:.86);
+const tAll=[p.panel,p.bg,p.bg2].concat(p.t);
+const glow=mx(acc||p.acc,p.bg,dark?.86:.7),glow2=mx(p.t[3],p.bg,.4);
+const sf=b=>tAll.concat([soft(b),glow,glow2]);
+const brand=fit(acc||p.brand,b=>sf(b).concat([soft(b)]),dark,4.5);
+const muted=fit(p.muted,()=>tAll.concat([soft(brand),glow,glow2]),dark,4.5);
+const ink=fit(p.ink,()=>tAll.concat([soft(brand),glow,glow2]),dark,7);
+const pk=c=>[p.panel,p.bg,ink,"#FFFFFF","#0B0F14"].find(x=>cr(x,c)>=4.5)||(cr("#FFFFFF",c)>cr("#0B0F14",c)?"#FFFFFF":"#0B0F14");
+let edge=p.line,e=0;while(e<=1&&Math.min(cr(edge,p.panel),cr(edge,p.bg))<3){e+=.04;edge=mx(p.panel,ink,e);}
+const dgr=fit(dark?"#F2A58F":"#8A3A27",()=>[p.panel,p.bg,p.t[1]],dark,4.5);
+const ns=acc||p.ns,nink="#F4F1EA",nf=c=>fit(c,()=>[nink],false,9);
+const n2=nf(mx(ns,"#000000",.52)),n1=nf(mx(ns,"#000000",.8)),n0=nf(mx(ns,"#000000",.86));
+const nmuted=fit(mx(nink,n2,.3),()=>[n0,n1,n2],true,4.5);
+const nacc=mx(ns,"#FFFFFF",.6);
+let nline=mx(n2,nink,.3),q=0;while(q++<20&&Math.min(cr(nline,n0),cr(nline,n1))<3)nline=mx(nline,nink,.1);
+const v={"--bg":p.bg,"--bg2":p.bg2,"--panel":p.panel,"--ink":ink,"--ink2":mx(ink,muted,.45),"--muted":muted,"--line":p.line,"--edge":edge,
+"--brand":brand,"--on-brand":pk(brand),"--brand-soft":soft(brand),"--accent":acc||p.acc,
+"--t1":p.t[0],"--t2":p.t[1],"--t3":p.t[2],"--t4":p.t[3],"--t5":p.t[4],
+"--danger":dgr,"--danger-bg":dgr,"--on-danger":pk(dgr),
+"--glow":glow,"--glow2":glow2,
+"--hero":"linear-gradient(160deg,"+p.t[0]+","+p.t[3]+")",
+"--orb":"radial-gradient(circle at 35% 30%,"+mx(p.panel,"#FFFFFF",.4)+","+mx(acc||p.acc,p.panel,.45)+" 60%,"+mx(brand,p.panel,.35)+")",
+"--shadow":dark?"#00000066":ink+"2E",
+"--nbg0":n0,"--nbg1":n1,"--nbg2":n2,"--nink":nink,"--nmuted":nmuted,"--nline":nline,"--nacc":nacc,"--nglass":"#FFFFFF1F","--nwarm":"#F2D7C7",
+"--moon":"radial-gradient(circle at 35% 30%,#EDE7D3,#B9B79F 65%,#7E8571)",
+"--fs":({S:.92,M:1,L:1.15,XL:1.3})[th.size]||1};
+return v;
+}
+thStyle(){const th=this.state.th,v=this.thVars(th);let s="";for(const k in v)s+=k+":"+v[k]+";";return s;}
+thClass(){return this.state.th.rm?"rm":"";}
+
+renderVals(){
+const v=this.thVars(this.state.th);
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const Lm=c=>{const r=hx(c).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,b)=>{const p=Lm(a),q=Lm(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const P=[["Body text on page","--ink","--bg",4.5],["Body text on cards","--ink","--panel",4.5],["Secondary text on cards","--muted","--panel",4.5],["Secondary text on page","--muted","--bg",4.5],["Primary button","--on-brand","--brand",4.5],["Links and outlines on cards","--brand","--panel",4.5],["Selected chip","--ink","--brand-soft",4.5],["Label on tint 1","--brand","--t1",4.5],["Label on tint 2","--brand","--t2",4.5],["Label on tint 3","--brand","--t3",4.5],["Label on tint 4","--brand","--t4",4.5],["Label on tint 5","--brand","--t5",4.5],["Sidebar text","--ink2","--bg2",4.5],["Caution text","--danger","--panel",4.5],["Borders and switches","--edge","--panel",3],["Night text","--nink","--nbg1",4.5],["Night secondary text","--nmuted","--nbg2",4.5]];
+return{themeStyle:this.thStyle(),rootClass:this.thClass(),...this.thPanel(),pairs:P.map(p=>{const r=cr(v[p[1]],v[p[2]]);return{label:p[0],bg:v[p[2]],fg:v[p[1]],ratio:r.toFixed(1),verdict:r>=p[3]?"passes":"too low"};})};
+}
+}
+</script>
+</body>
+</html>

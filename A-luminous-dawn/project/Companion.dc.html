@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask Settle companion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/*@css*/
+body{margin:0}
+.root,.root *{box-sizing:border-box}
+.root{--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--r-sm:16px;--r-md:24px;--r-lg:34px;font-family:var(--sans);font-size:var(--f-md);line-height:1.55;color:var(--ink);background:var(--bg);position:relative;isolation:isolate;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+:where(.root a){color:inherit}
+:where(.root button){font:inherit;color:inherit;cursor:pointer}
+.root a:focus-visible,.root button:focus-visible,.root input:focus-visible,.root textarea:focus-visible,.root summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:14px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.amb{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;display:block;border-radius:50%}
+.amb .sun{left:50%;top:-380px;width:1400px;height:1400px;margin-left:-700px;background:radial-gradient(circle,var(--glow2) 0,var(--w1) 26%,transparent 64%);opacity:.9;animation:glowpulse 10s ease-in-out infinite}
+.amb .rose{left:-300px;bottom:-260px;width:980px;height:980px;background:radial-gradient(circle,var(--w2),transparent 66%);opacity:.75}
+.amb .sage{right:-320px;top:38%;width:860px;height:860px;background:radial-gradient(circle,var(--w3),transparent 66%);opacity:.6}
+.amb .rays{left:50%;top:-760px;width:1800px;height:1800px;margin-left:-900px;background:repeating-conic-gradient(var(--glow2) 0 2.5deg,transparent 2.5deg 14deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);opacity:.55;animation:spin 260s linear infinite}
+.top{position:relative;z-index:5;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1440px;margin:0 auto;padding:28px clamp(20px,4vw,56px) 8px}
+.logo{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:.01em;text-decoration:none;line-height:1}
+.logo svg{width:38px;height:38px}
+.tr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);font-size:var(--f-sm);font-weight:500;text-decoration:none;transition:background .25s,transform .25s}
+.pill:hover{background:var(--panel);transform:translateY(-1px)}
+.pill.ibtn{width:44px;padding:0;justify-content:center}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--glow2)}
+.page{position:relative;z-index:2;width:100%;flex:1 0 auto;max-width:1440px;margin:0 auto;padding:12px clamp(20px,4vw,56px) 170px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--hi),0 30px 60px -34px var(--shadow);border-radius:var(--r-lg)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 26px 50px -36px var(--shadow)}
+.h1{font-family:var(--serif);font-weight:500;font-size:var(--f-4xl);line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.h1 em,.h2 em{font-style:italic;color:var(--gold-ink)}
+.h2{font-family:var(--serif);font-weight:600;font-size:var(--f-2xl);line-height:1.1;margin:0;text-wrap:balance}
+.h3{font-family:var(--serif);font-weight:600;font-size:var(--f-xl);line-height:1.15;margin:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--f-xs);letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-ink);margin:0}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--glow2)}
+.lede{font-size:var(--f-lg);color:var(--ink2);margin:0;max-width:60ch;text-wrap:pretty}
+.cap{font-size:var(--f-sm);color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;border:0;font-family:var(--sans);font-size:var(--f-md);font-weight:600;letter-spacing:.01em;text-decoration:none;cursor:pointer;color:var(--on-accent);background:linear-gradient(180deg,var(--accent-hi),var(--accent) 60%,var(--accent-lo));box-shadow:0 14px 34px -12px var(--glow),inset 0 1px 0 var(--hi);transition:transform .25s ease,box-shadow .25s ease,filter .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 22px 44px -12px var(--glow),inset 0 1px 0 var(--hi);filter:saturate(1.1)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.btn.ghost:hover{background:var(--brand-soft);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.btn.sm{min-height:44px;padding:0 22px;font-size:var(--f-sm)}
+.btn.warn{background:var(--danger);color:var(--on-danger);box-shadow:none}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--edge);background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:var(--f-sm);font-weight:500;cursor:pointer;text-decoration:none;transition:background .25s,color .25s,transform .25s,box-shadow .25s,border-color .25s}
+.chip:hover{border-color:var(--brand);transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:0 12px 26px -14px var(--brand)}
+.sw{position:relative;flex:none;width:76px;height:44px;border-radius:999px;border:1.5px solid var(--edge);background:var(--bg2);padding:0;cursor:pointer;transition:background .3s,border-color .3s}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:34px;height:34px;border-radius:50%;background:var(--edge);transition:transform .3s cubic-bezier(.3,.8,.3,1),background .3s}
+.sw[aria-checked="true"]{background:var(--brand);border-color:var(--brand)}
+.sw[aria-checked="true"]::after{background:var(--on-brand);transform:translateX(32px)}
+[dir="rtl"] .sw[aria-checked="true"]::after{transform:translateX(-32px)}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+.field{width:100%;min-height:52px;border-radius:22px;border:1.5px solid var(--edge);background:var(--panel);padding:0 20px;font:inherit;color:var(--ink)}
+textarea.field{padding:16px 20px;line-height:1.5;resize:vertical}
+.field::placeholder{color:var(--muted)}
+.orb{border-radius:50%;background:radial-gradient(circle at 36% 30%,var(--accent-hi),var(--accent) 58%,var(--accent-lo));box-shadow:0 0 0 10px var(--glow2),0 0 60px 8px var(--glow)}
+.rings{border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 26px,var(--ring) 26px 27px);-webkit-mask-image:radial-gradient(circle,#000 28%,transparent 70%);mask-image:radial-gradient(circle,#000 28%,transparent 70%)}
+.dockwrap{position:sticky;bottom:0;height:0;z-index:60;pointer-events:none}
+.dock{pointer-events:auto;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;padding:8px 10px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--glass-edge);box-shadow:0 22px 56px -16px var(--shadow),inset 0 1px 0 var(--hi);white-space:nowrap}
+.dk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:70px;min-height:56px;padding:0 6px;border-radius:999px;color:var(--ink2);text-decoration:none;font-size:var(--f-xs);font-weight:500;transition:background .25s,color .25s,transform .25s}
+.dk:hover{background:var(--brand-soft);color:var(--ink)}
+.dk[aria-current="page"]{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.dk.ask{min-width:96px;padding-top:0;background:none!important}
+.askorb{width:62px;height:62px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;color:var(--on-accent);background:radial-gradient(circle at 36% 30%,var(--accent-hi),var(--accent) 58%,var(--accent-lo));box-shadow:0 0 0 6px var(--glow2),0 12px 34px -4px var(--glow);animation:breathe 7s ease-in-out infinite;transition:transform .25s}
+.dk.ask:hover .askorb{transform:scale(1.08)}
+.dk.ask>span:last-child{margin-bottom:4px}
+.dk.ask[aria-current="page"]{color:var(--brand);font-weight:700}
+@keyframes breathe{0%,100%{transform:scale(.95)}50%{transform:scale(1.04)}}
+@keyframes glowpulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.root *,.root *::before,.root *::after{animation:none!important;transition:none!important}}
+.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}
+.nd{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--hi),0 18px 34px -18px var(--shadow);color:var(--brand);transition:transform .35s cubic-bezier(.3,.8,.3,1),background .3s,color .3s,box-shadow .3s}
+.nd .ic{width:30px;height:30px}
+
+/* R2 craft layer: spacing scale, pressed/selected glow, sheen, petal halo */
+.root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{box-shadow:0 0 0 4px var(--glow2),0 12px 26px -14px var(--brand);font-weight:600}
+.chip:hover{box-shadow:0 10px 22px -16px var(--shadow)}
+.chip[aria-pressed="true"]:hover,.chip[aria-checked="true"]:hover{box-shadow:0 0 0 4px var(--glow2),0 12px 26px -14px var(--brand)}
+.sw:hover{border-color:var(--brand)}
+.sw[aria-checked="true"]{box-shadow:0 0 0 4px var(--glow2)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.ghost):not(.warn)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 32%,color-mix(in srgb,var(--hi) 45%,transparent) 50%,transparent 68%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.btn:not(.ghost):not(.warn):hover::after{transform:translateX(130%)}
+.pill:active,.nd:active{transform:scale(.96)}
+.glass{position:relative}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,var(--hi),transparent 38%);opacity:.5}
+.herohalo::before{content:"";position:absolute;inset:34px;border-radius:50%;background:repeating-conic-gradient(var(--glow2) 0 7deg,transparent 7deg 30deg);-webkit-mask-image:radial-gradient(circle,transparent 40%,#000 42%,#000 60%,transparent 62%);mask-image:radial-gradient(circle,transparent 40%,#000 42%,#000 60%,transparent 62%);animation:spin 180s linear infinite}
+/*@/css*/
+
+.hero{position:relative;display:flex;gap:32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:34px 0 30px}
+.hero .hh{max-width:780px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.herohalo{position:absolute;right:-30px;top:-90px;width:440px;height:440px;pointer-events:none;z-index:0}
+.herohalo .rings{position:absolute;inset:0}
+.herohalo .orb{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;animation:breathe 9s ease-in-out infinite;opacity:.9}
+.sec{margin-top:44px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:var(--f-xs);font-weight:600}
+.tag.gold{background:var(--w1);color:var(--gold-ink)}
+.tag.rose{background:var(--w2);color:var(--rose-ink)}
+.note{font-size:var(--f-sm);color:var(--ink2);margin:0;padding:14px 18px;border-radius:20px;background:var(--w1);display:flex;gap:12px;align-items:flex-start}
+.cols{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.divider{height:1px;background:var(--line);border:0;margin:0}
+.phone{height:844px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.phone .scroll{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;padding:0 16px 150px;scrollbar-width:none}
+.phone .scroll::-webkit-scrollbar{display:none}
+.phone .ptop{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;gap:8px}
+.phone .amb .sun{top:-560px}
+.phone .amb .rays{top:-860px}
+.phone .amb .rose{bottom:-420px}
+.phone .amb .sage{display:none}
+.phone .dockwrap{position:absolute;left:0;right:0;bottom:0}
+.phone .dock{bottom:18px;padding:8px}
+.phone .dk{min-width:60px}
+.phone .dk.ask{min-width:84px}
+.phone .h1{font-size:min(var(--f-3xl),42px)}
+.phone .logo{font-size:30px}
+.phone .logo svg{width:32px;height:32px}
+
+
+.pres{position:relative;width:80px;height:80px;margin:4px auto 8px}
+.pres .orb{position:absolute;inset:16px;animation:breathe 7s ease-in-out infinite}
+.pres i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ring);animation:breathe 9s ease-in-out infinite}
+.pres i.b{inset:-12px;animation-delay:-3s;border-style:dashed;opacity:.7}
+.pres.live i{animation:pulse 1.6s ease-out infinite}
+.pres.live i.b{animation-delay:.5s}
+@keyframes pulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:4px 16px 8px;position:relative;z-index:3}
+.modes .chip{padding:0;font-size:min(var(--f-xs),13px);min-height:44px}
+.bubm{padding:18px 20px;border-radius:26px;border-end-start-radius:8px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 40px -30px var(--shadow);font-size:var(--f-md);line-height:1.55}
+.starts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cfoot{position:relative;z-index:5;padding:6px 16px 112px}
+.ubub{margin:14px 0 0;margin-inline-start:auto;max-width:86%;padding:12px 18px;border-radius:24px;border-end-end-radius:8px;background:var(--brand-soft);color:var(--ink);font-size:var(--f-md)}
+.moresheet{position:absolute;z-index:70;left:16px;right:16px;bottom:112px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:30px;animation:rise .4s cubic-bezier(.2,.7,.2,1)}
+.moresheet a{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:20px;text-decoration:none;font-weight:600;font-size:var(--f-sm);background:var(--panel);color:var(--ink)}
+.moresheet a:hover{background:var(--brand-soft)}
+.moresheet a .ic{color:var(--brand)}
+.moresheet a.wide{grid-column:1/-1;background:var(--w2);color:var(--ink)}
+.cbox{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--glass-edge);box-shadow:0 22px 50px -18px var(--shadow),inset 0 1px 0 var(--hi)}
+.cbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);min-height:48px;outline-offset:6px}
+.cbox input::placeholder{color:var(--muted)}
+.rbtn{width:48px;height:48px;border-radius:50%;flex:none;border:0;display:grid;place-items:center;background:transparent;color:var(--brand);transition:background .25s}
+.rbtn[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.rbtn.go{background:linear-gradient(180deg,var(--accent-hi),var(--accent));color:var(--on-accent)}
+.gname{margin:0;text-align:center;font-family:var(--serif);font-weight:600;font-size:var(--f-lg);line-height:1.1}
+.blab{display:inline-flex;align-items:center;gap:8px;font-size:var(--f-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-ink);margin-bottom:8px}
+.blab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--glow2)}
+.bubm{position:relative;box-shadow:0 18px 40px -30px var(--shadow),inset 0 1px 0 var(--hi)}
+.ppet{position:absolute;inset:-14px;width:108px;height:108px;animation:spin 120s linear infinite}
+.apb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;margin-top:12px;border-radius:999px;border:1.5px solid var(--edge);background:transparent;color:var(--ink);font-size:var(--f-sm);font-weight:600;transition:background .25s,border-color .25s}
+.apb:hover{background:var(--brand-soft);border-color:var(--brand)}
+.apb .ic{color:var(--brand)}
+.intake{margin-top:18px;padding:18px 18px 14px;border-radius:26px;background:var(--panel);border:1px dashed var(--edge);position:relative}
+.intake .q{font-family:var(--serif);font-weight:600;font-size:var(--f-xl);line-height:1.12;margin:8px 0 6px}
+.intake .row{margin-top:10px;gap:8px}
+.quiet{min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink2);font-weight:600;font-size:var(--f-sm);text-decoration:underline;text-underline-offset:4px}
+.ack{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 16px;border-radius:999px;background:var(--brand-soft);color:var(--ink);font-size:var(--f-sm)}
+.ack .ic{color:var(--brand)}
+.trad{margin-top:16px;padding:16px 18px;border-radius:24px;background:linear-gradient(160deg,var(--w1),var(--panel));border:1px solid var(--line)}
+.trad .tl{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:var(--f-xl);color:var(--gold-ink);margin:0 0 6px}
+.trad p{margin:0}
+.apsheet{position:absolute;z-index:80;left:12px;right:12px;bottom:104px;max-height:calc(100% - 150px);overflow-y:auto;padding:20px 18px 18px;border-radius:30px;animation:rise .4s cubic-bezier(.2,.7,.2,1);scrollbar-width:none}
+.apsheet::-webkit-scrollbar{display:none}
+.apsheet .lab3{font-size:var(--f-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink2);margin:16px 0 8px;display:block}
+.apsheet .row{gap:8px}
+.apsheet .chip{padding:0 14px}
+
+
+/* R3 accessibility, inclusive-state and RTL layer */
+.logo{min-height:44px}
+.root [tabindex="0"]:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:14px}
+.skipnav{position:absolute;inset-inline-start:12px;top:-90px;z-index:300;padding:12px 20px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-weight:600;text-decoration:none;font-size:var(--f-sm)}
+.skipnav:focus{top:12px}
+.chip[aria-pressed="true"]::before,.chip[aria-checked="true"]::before{content:"";flex:none;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-2px);margin-inline-end:4px}
+.sw::before{content:"Off";position:absolute;top:50%;inset-inline-end:11px;transform:translateY(-50%);font-size:var(--f-xs);font-weight:700;color:var(--ink2);letter-spacing:.02em}
+.sw[aria-checked="true"]::before{content:"On";inset-inline-end:auto;inset-inline-start:13px;color:var(--on-brand)}
+.root[dir="rtl"]{--serif:"Noto Naskh Arabic","Amiri","Geeza Pro",Georgia,serif;--sans:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65}
+.root[dir="rtl"] *{letter-spacing:0!important;text-transform:none!important}
+.root[dir="rtl"] em{font-style:normal}
+@media (forced-colors:active){.chip[aria-pressed="true"],.chip[aria-checked="true"],.stone[aria-pressed="true"],.dk[aria-current="page"],.lopt[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}.sw[aria-checked="true"]{outline:2px solid Highlight}}
+@media (max-width:640px){.root:not(.phone) .dock{max-width:calc(100% - 8px)}.root:not(.phone) .dk{min-width:0;flex:1 1 0;padding:0 2px;font-size:11px}.root:not(.phone) .dk.ask{min-width:68px}}
+.root[dir="rtl"] .h1 em,.root[dir="rtl"] .h2 em{display:block}
+
+.modes{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 8px}
+.modes .chip{flex:1 1 auto;padding:0 10px;font-size:var(--f-xs);min-width:0}
+.prow{display:flex;align-items:center;gap:14px;padding:0 2px 8px}
+.pres.sm{flex:none;width:52px;height:52px;margin:6px 10px 6px 6px}
+.pres.sm .orb{inset:11px}
+.pres.sm .ppet{inset:-14px;width:80px;height:80px}
+.pres.sm i.b{inset:-9px}
+.pcol{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gname{text-align:start;margin:0}
+.apb{margin-top:0;height:auto;padding:8px 14px;border-radius:22px;text-align:start;line-height:1.25}
+.intake{margin-top:12px;padding:14px 16px 6px}
+.intake .q{font-size:var(--f-lg);margin:6px 0 4px}
+.intake .row{margin-top:8px;gap:6px}
+.cfoot{padding-bottom:104px}
+.cfoot .cap{line-height:1.4}
+/* R4 states and micro-interaction layer */
+.offl{margin-top:4px;background:var(--w2);color:var(--ink)}
+.offl a{color:var(--brand);font-weight:600}
+.msgin{margin-top:14px;animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+.samp{font-size:var(--f-xs);margin-top:8px;color:var(--muted)}
+.askq{margin-top:10px;padding:0 4px}
+.think{display:flex;align-items:center;gap:12px;font-size:var(--f-sm);color:var(--ink2)}
+.dots{display:inline-flex;gap:5px}
+.dots i{display:block;width:7px;height:7px;border-radius:50%;background:var(--brand);animation:dotp 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dotp{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:none}}
+.rbtn:active{transform:scale(.92)}
+.rbtn.go[aria-disabled="true"]{opacity:.6}
+.rbtn{transition:background .25s,transform .2s,opacity .25s}
+.rbtn[aria-pressed="true"]{box-shadow:0 0 0 4px var(--glow2)}
+.tradoffer{background:var(--panel);border-style:dashed}
+.ack .quiet{margin-inline-start:auto;min-height:44px}
+.think .quiet{margin-inline-start:auto}
+.rm .msgin,.rm .dots i{animation:none}
+</style>
+</helmet>
+<div class="root phone {{ rootClass }}" dir="{{ dirAttr }}" lang="{{ langAttr }}" style="{{ themeStyle }}">
+<a class="skipnav" href="#main">{{ dk.skip }}</a>
+<div class="amb" aria-hidden="true"><i class="rays"></i><i class="sun"></i><i class="rose"></i><i class="sage"></i></div>
+<header class="ptop"><a class="pill ibtn" href="Mobile.dc.html" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div style="text-align:center"><h1 style="font-family:var(--serif);font-weight:600;font-size:var(--f-xl);line-height:1;margin:0">Ask Settle</h1><div class="cap" style="font-size:var(--f-xs)">An AI companion · memory off</div></div>
+<a class="pill helpb" href="Safety.dc.html" aria-label="Need a person now? Open safety"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>Help</a></header>
+<div class="modes" role="group" aria-label="How would you like to use this time"><button class="chip" onClick="{{ md0.pick }}" aria-pressed="{{ md0.on }}">Listen</button><button class="chip" onClick="{{ md1.pick }}" aria-pressed="{{ md1.on }}">Reflect</button><button class="chip" onClick="{{ md2.pick }}" aria-pressed="{{ md2.on }}">Practise</button><button class="chip" onClick="{{ md3.pick }}" aria-pressed="{{ md3.on }}">Learn</button><button class="chip" onClick="{{ md4.pick }}" aria-pressed="{{ md4.on }}">Plan</button></div>
+<main id="main" class="scroll" style="padding-bottom:12px">
+<div class="prow"><div class="pres sm {{ liveClass }}" aria-hidden="true"><svg class="ppet" viewBox="0 0 124 124"><path transform="rotate(0 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(30 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(60 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(90 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(120 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(150 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(180 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(210 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(240 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(270 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(300 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/><path transform="rotate(330 62 62)" d="M62 4C69 14 69 26 62 34C55 26 55 14 62 4Z" style="fill:var(--glow2);stroke:var(--ring);stroke-width:1"/></svg><i></i><i class="b"></i><div class="orb"></div></div><div class="pcol"><p class="gname">{{ guideName }}</p><button class="apb" onClick="{{ toggleAp }}" aria-expanded="{{ apOpen }}" aria-controls="apsheet"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg><span>{{ apName }} coaching · Change my approach</span></button></div></div>
+<sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}"><p class="note offl" role="status"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9.5 16a4.500 4.500 0 0 1 5 0"/><path d="M4 4l16 16"/></svg><span><b>You're offline.</b> What you write stays here. Breathing and Safety work without a connection. <a href="Breathe.dc.html">Breathe</a> · <a href="Fallback.dc.html">Other ways to get support</a></span></p></sc-if>
+<div class="bubm" aria-live="polite"><span class="blab">{{ guideName }} · an AI companion</span><br>{{ opening }}</div>
+<sc-if value="{{ showAskQ }}" hint-placeholder-val="{{ false }}"><button class="quiet askq" onClick="{{ askQ }}">Ask me one getting-to-know-you question</button></sc-if>
+<sc-if value="{{ showIntake }}" hint-placeholder-val="{{ true }}"><section class="intake" aria-labelledby="ih"><p class="eyebrow" id="ih">Suggested for you</p><p class="q">{{ iq }}</p><p class="cap" style="margin:0">One small question, only if you feel like it. Your answer is used in this chat only, and memory stays off unless you say so.</p><div class="row"><sc-for list="{{ia}}" as="a" hint-placeholder-count="3"><button class="chip" onClick="{{ a.pick }}">{{ a.label }}</button></sc-for><button class="quiet" onClick="{{ iNot }}">Not now</button><button class="quiet" onClick="{{ iNever }}">Don't ask about this</button></div></section></sc-if>
+<sc-if value="{{ micAsk }}" hint-placeholder-val="{{ false }}"><section class="intake" role="group" aria-labelledby="mh" style="border-style:solid"><p class="eyebrow" id="mh">Your choice</p><p class="q">Use the microphone?</p><p class="cap" style="margin:0">Your voice would be turned into text for this message only. [Retention wording to be confirmed.] Typing is just as good.</p><div class="row"><button class="chip" onClick="{{ micAllow }}">Allow this time</button><button class="chip" onClick="{{ micNo }}">Not now</button></div></section></sc-if>
+<sc-if value="{{ listening }}" hint-placeholder-val="{{ false }}"><p class="note" style="margin-top:16px;background:var(--brand-soft);color:var(--ink)" role="status"><svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Listening. Tap the microphone again to stop. Nothing is kept unless you say so.</span></p></sc-if>
+<sc-if value="{{ noMsgs }}" hint-placeholder-val="{{ true }}"><div class="starts"><sc-for list="{{starters}}" as="t" hint-placeholder-count="3"><button class="chip" onClick="{{ t.say }}">{{ t.label }}</button></sc-for></div></sc-if>
+<sc-if value="{{ offerTrad }}" hint-placeholder-val="{{ false }}"><div class="trad tradoffer"><p style="margin:0">Curious what a tradition says about this? Traditional-wisdom lenses are off, so I only show one when you ask.</p><div class="row" style="margin-top:10px"><button class="chip" onClick="{{ tradShow }}">Show it, just this once</button></div></div></sc-if>
+<sc-if value="{{ showTrad }}" hint-placeholder-val="{{ false }}"><aside class="trad" aria-label="Traditional wisdom, shown because you chose it"><p class="tl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3c2 3 2 6 0 9M12 21c-2-3-2-6 0-9M3 12c3-2 6-2 9 0M21 12c-3 2-6 2-9 0"/></svg>Tradition says…</p><p>{{ tradText }}</p><p class="cap" style="margin-top:8px">One tradition's view, shared as information and not as medical advice. What research shows: [Source to be added]. Try it only if it appeals, and leave it if not. {{ tradWhy }}</p></aside></sc-if>
+<div aria-live="polite"><sc-for list="{{msgs}}" as="m" hint-placeholder-count="2"><div class="{{ m.cls }}"><sc-if value="{{ m.isG }}" hint-placeholder-val="{{ false }}"><span class="blab">{{ guideName }} · an AI companion</span><br></sc-if>{{ m.text }}<sc-if value="{{ m.isG }}" hint-placeholder-val="{{ false }}"><p class="cap samp">A sample reply for this prototype, not written from your exact words.</p></sc-if><sc-if value="{{ m.breath }}" hint-placeholder-val="{{ false }}"><div class="row" style="margin-top:12px"><a class="btn sm" href="Breathe.dc.html">A 3-minute breath</a></div></sc-if><sc-if value="{{ m.learn }}" hint-placeholder-val="{{ false }}"><div class="row" style="margin-top:12px"><a class="btn sm" href="Learn.dc.html">Open: how sleep works</a></div></sc-if><sc-if value="{{ m.safety }}" hint-placeholder-val="{{ false }}"><div class="row" style="margin-top:12px"><a class="btn sm" href="Safety.dc.html">Open Safety</a><a class="btn sm ghost" href="Safety.dc.html">Message someone I trust</a></div></sc-if></div></sc-for></div>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ false }}"><div class="bubm msgin think" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{{ guideName }} is writing a reply</span><button class="quiet" onClick="{{ stopThinking }}">Stop</button></div></sc-if>
+<sc-if value="{{ hasAck }}" hint-placeholder-val="{{ false }}"><p class="ack" role="status"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.800"/></svg><span>{{ ack }}</span><sc-if value="{{ hasUndo }}" hint-placeholder-val="{{ false }}"><button class="quiet" onClick="{{ undo }}">Undo</button></sc-if></p></sc-if>
+<sc-if value="{{ hasMsgs }}" hint-placeholder-val="{{ false }}"><button class="quiet" style="margin-top:8px" onClick="{{ clearChat }}">Clear this chat</button></sc-if>
+<a class="pill" href="Guide.dc.html" style="margin-top:18px;width:100%;justify-content:center">Open the full guide and memory</a>
+</main>
+<footer class="cfoot"><p class="cap" style="font-size:var(--f-xs);margin:0 8px 8px">I'm an AI, not a person or emergency care. The people in your life are good company too.</p><div class="cbox"><label class="sr" for="ask">Message Settle</label><input id="ask" placeholder="Say it in your own words" value="{{ draft }}" onInput="{{ onDraft }}" onKeyDown="{{ onKey }}" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="rbtn" aria-label="{{ micLabel }}" aria-pressed="{{ listening }}" onClick="{{ toggleMic }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="rbtn go" aria-label="Send" aria-disabled="{{ sendOff }}" onClick="{{ sendDraft }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></footer>
+<sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+<div class="glass moresheet" id="more">
+<a href="Growth.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.5-3 6.5-7.5 6.5z"/><path d="M12 16c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>Growth</a><a href="Circles.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>Circles</a>
+<a href="Experts.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>Experts</a><a href="Guide.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>My guide</a>
+<a href="Settings.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg>Privacy</a><a href="Night.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>Night mode</a>
+<a class="wide" href="Safety.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>Need a person now?</a>
+</div></sc-if>
+<sc-if value="{{ apOpen }}" hint-placeholder-val="{{ false }}"><section class="glass apsheet" id="apsheet" aria-labelledby="aph"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 class="h3" id="aph" style="font-size:var(--f-xl)">How I work with you</h2><button class="btn sm" onClick="{{ toggleAp }}">Done</button></div><p class="cap" style="margin-top:6px">I'm an AI. You choose how I coach, and you can change this any time with no penalty.</p><span class="lab3" id="a1">Coaching intensity</span><div class="row" role="group" aria-labelledby="a1"><sc-for list="{{apgi}}" as="z" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><p class="cap" style="margin-top:6px">{{ giDesc }}</p><span class="lab3" id="a2">Traditional wisdom</span><div class="row" role="group" aria-labelledby="a2"><sc-for list="{{apgl}}" as="z" hint-placeholder-count="2"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><span class="lab3" id="a3">Questions to get to know you</span><div class="row" role="group" aria-labelledby="a3"><sc-for list="{{apgs}}" as="z" hint-placeholder-count="2"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><span class="lab3" id="a4">Check-ins</span><div class="row" role="group" aria-labelledby="a4"><sc-for list="{{apgr}}" as="z" hint-placeholder-count="3"><button class="chip" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}">{{ z.label }}</button></sc-for></div><p class="cap" style="margin-top:14px">Saved on this device. Name, voice and spiritual register live in <a href="Settings.dc.html" style="color:var(--brand);font-weight:600">Privacy and settings</a>.</p></section></sc-if><div class="dockwrap"><nav class="dock" aria-label="{{ dk.nav }}"><a class="dk" data-k="today" href="Mobile.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span>{{ dk.today }}</span></a><a class="dk" data-k="practice" href="Breathe.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><span>{{ dk.practice }}</span></a><a class="dk ask" data-k="ask" href="Companion.dc.html" aria-label="Ask Settle" aria-current="page"><span class="askorb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg></span><span>{{ dk.ask }}</span></a><a class="dk" data-k="learn" href="Learn.dc.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c3-1.5 6-1.5 8 .5 2-2 5-2 8-.5v12c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5z"/><path d="M12 6.5v12"/></svg><span>{{ dk.learn }}</span></a><button class="dk" style="border:0;background:none" onClick="{{ toggleMore }}" aria-expanded="{{ moreOpen }}" aria-controls="more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></svg><span>{{ dk.more }}</span></button></nav></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dawn","Rosewater","Dusk"],"default":"Dawn","section":"Theme"},"accent":{"editor":"color","default":"","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+//@theme
+thP(){return{
+Dawn:{bg:"#FBF4E6",bg2:"#F5E7CB",panel:"#FFFBF3",ink:"#1B3639",ink2:"#33555A",muted:"#455E60",accent:"#F0A92E",onAccent:"#1B3639",brand:"#1F5A5E",onBrand:"#FFFBF3",gold:"#F6C453",goldInk:"#7A4E00",rose:"#F2A9A0",roseInk:"#8C3A3A",w:["#FBE3A8","#F8CFC6","#CFE5DC","#E8D9EE","#FCD9B0"],line:"#E9DABB",edge:"#8E8261",danger:"#8F2F22",onDanger:"#FFFBF3",n:["#0E1E21","#15292D","#1D3A3F"],nink:"#F7ECD7",nmuted:"#C3CFC8",nacc:"#F6C453",nline:"#6F9197",dark:0,shadow:"#1B363930"},
+Rosewater:{bg:"#FCEFEE",bg2:"#F7DDDE",panel:"#FFF8F7",ink:"#3A1D36",ink2:"#59365A",muted:"#6B4C63",accent:"#EE97AC",onAccent:"#3A1D36",brand:"#6A2B5C",onBrand:"#FFF8F7",gold:"#EFB874",goldInk:"#7C4A12",rose:"#F4B3C2",roseInk:"#8A2E52",w:["#FADADF","#F7D2C4","#E9DCF0","#FBE6C8","#D9E7E6"],line:"#EFD3D6",edge:"#946F83",danger:"#8C2A2E",onDanger:"#FFF8F7",n:["#1E1020","#2B1830","#3A2142"],nink:"#FBEAEA",nmuted:"#D9BFCB",nacc:"#F2B8C6",nline:"#8D6D96",dark:0,shadow:"#3A1D3630"},
+Dusk:{bg:"#1C1416",bg2:"#140E10",panel:"#2A1F22",ink:"#F7EBDD",ink2:"#E3D0BD",muted:"#CDB8A7",accent:"#F2B462",onAccent:"#2A1810",brand:"#F6CF92",onBrand:"#2A1810",gold:"#F6C453",goldInk:"#F2C27A",rose:"#E8A0A0",roseInk:"#F0B0AE",w:["#4A3620","#4A2A30","#2D3F3E","#3B2D45","#4A3326"],line:"#3E2F33",edge:"#8A7571",danger:"#F2A58F",onDanger:"#2A1810",n:["#150F11","#1D1518","#2A2024"],nink:"#F7EBDD",nmuted:"#C9B3A2",nacc:"#F6C453",nline:"#857276",dark:1,shadow:"#00000066"}};}
+thDef(){const p=this.props||{};return{theme:p.theme||"Dawn",accent:p.accent||"",size:"M",rm:false,lang:"English"};}
+thSet(o){const th=Object.assign({},this.state.th,o);this.setState({th:th});try{localStorage.setItem("settle.theme.A",JSON.stringify(th));}catch(e){}}
+componentDidMount(){try{const s=JSON.parse(localStorage.getItem("settle.theme.A")||"null");if(s&&s.theme)this.setState({th:Object.assign(this.thDef(),s)});}catch(e){}try{this.setState({off:navigator.onLine===false});this._on=()=>this.setState({off:false});this._of=()=>this.setState({off:true});window.addEventListener("online",this._on);window.addEventListener("offline",this._of);this._ek=e=>{if(e.key==="Escape"&&(this.state.more||this.state.ap))this.setState({more:false,ap:false});};window.addEventListener("keydown",this._ek);}catch(e){}try{this._sf=e=>{if(e.key==="settle.theme.A"&&e.newValue){try{this.setState({th:Object.assign(this.thDef(),JSON.parse(e.newValue))});}catch(x){}}};window.addEventListener("storage",this._sf);}catch(e){}}
+componentWillUnmount(){clearTimeout(this._t);try{window.removeEventListener("storage",this._sf);window.removeEventListener("online",this._on);window.removeEventListener("offline",this._of);window.removeEventListener("keydown",this._ek);}catch(e){}}
+componentDidUpdate(q){if(q.theme!==this.props.theme||q.accent!==this.props.accent){const o={};if(this.props.theme)o.theme=this.props.theme;o.accent=this.props.accent||"";this.thSet(o);}}
+thVars(th){
+const P=this.thP(),b=P[th.theme]||P.Dawn,dark=!!b.dark;
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mx=(a,c,t)=>{const x=hx(a),y=hx(c);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+const Lm=c=>{const r=hx(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,c)=>{const p=Lm(a),q=Lm(c);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const fit=(c,bgs,toLight,min)=>{let x=c,i=0;while(i++<60&&Math.min(...bgs.map(g=>cr(x,g)))<min)x=mx(x,toLight?"#FFFFFF":"#000000",.05);return x;};
+const W="#FFFFFF",K="#000000";
+const soft=c=>mx(c,b.panel,dark?.78:.86);
+let hiOf=c=>mx(c,W,dark?.35:.55),loOf=c=>mx(c,K,.15);
+let a=b.accent,brand=b.brand,gold=b.gold,goldInk=b.goldInk,onA=b.onAccent,onB=b.onBrand;
+const cu=/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent.toLowerCase():"";
+const surf=[b.bg,b.bg2,b.panel].concat(b.w);
+if(cu){a=cu;brand=fit(a,surf,dark,4.5);for(let q=0;q<4;q++)brand=fit(brand,surf.concat([soft(brand)]),dark,4.5);goldInk=brand;gold=mx(a,W,.3);
+const hi2=c=>mx(c,W,.12);
+let a1=a,n1=0;while(n1++<40&&cr(K,loOf(a1))<4.5)a1=mx(a1,W,.04);
+let a2=a,n2=0;while(n2++<40&&cr(W,hi2(a2))<4.5)a2=mx(a2,K,.04);
+if(n1<=n2){a=a1;onA=K;}else{a=a2;onA=W;hiOf=hi2;}
+onB=[b.panel,b.ink,K,W].find(x=>cr(x,brand)>=4.5)||K;}
+const k=({S:.92,M:1,L:1.15,XL:1.3})[th.size]||1,f=n=>(Math.round(n*k*10)/10)+"px";
+return{"--bg":b.bg,"--bg2":b.bg2,"--panel":b.panel,"--ink":b.ink,"--ink2":b.ink2,"--muted":b.muted,"--line":b.line,"--edge":b.edge,
+"--accent":a,"--accent-hi":hiOf(a),"--accent-lo":loOf(a),"--on-accent":onA,"--brand":brand,"--on-brand":onB,"--brand-soft":soft(brand),
+"--gold":gold,"--gold-ink":goldInk,"--rose":b.rose,"--rose-ink":b.roseInk,"--w1":b.w[0],"--w2":b.w[1],"--w3":b.w[2],"--w4":b.w[3],"--w5":b.w[4],
+"--danger":b.danger,"--on-danger":b.onDanger,
+"--glass":b.panel+(dark?"C4":"CC"),"--glass-edge":dark?"#FFFFFF26":mx(b.line,W,.25),"--hi":dark?"#FFFFFF1F":"#FFFFFFE6",
+"--glow":a+"73","--glow2":mx(a,b.bg,.62)+"66","--ring":mx(a,b.bg,.35)+"88","--shadow":b.shadow,
+"--n0":b.n[0],"--n1":b.n[1],"--n2":b.n[2],"--nink":b.nink,"--nmuted":b.nmuted,"--nacc":b.nacc,"--nline":b.nline,
+"--f-xs":f(13),"--f-sm":f(14.5),"--f-md":f(16.5),"--f-lg":f(18.5),"--f-xl":f(24),"--f-2xl":f(32),"--f-3xl":f(42),"--f-4xl":f(56),"--f-5xl":f(72)};}
+thStyle(){const v=this.thVars(this.state.th);let s="";for(const k in v)s+=k+":"+v[k]+";";return s;}
+thVals(){const th=this.state.th;const DK={"English": {"c": "en", "nav": "Main", "skip": "Skip to main content", "today": "Today", "practice": "Practice", "learn": "Learn", "ask": "Ask Settle", "growth": "Growth", "circles": "Circles", "experts": "Experts", "more": "More"}, "Español": {"c": "es", "nav": "Principal", "skip": "Saltar al contenido principal", "today": "Hoy", "practice": "Práctica", "learn": "Aprender", "ask": "Ask Settle", "growth": "Crecer", "circles": "Círculos", "experts": "Expertos", "more": "Más"}, "Français": {"c": "fr", "nav": "Principale", "skip": "Aller au contenu principal", "today": "Aujourd'hui", "practice": "Pratique", "learn": "Apprendre", "ask": "Ask Settle", "growth": "Évolution", "circles": "Cercles", "experts": "Experts", "more": "Plus"}, "Deutsch": {"c": "de", "nav": "Hauptnavigation", "skip": "Zum Hauptinhalt springen", "today": "Heute", "practice": "Praxis", "learn": "Lernen", "ask": "Ask Settle", "growth": "Wachstum", "circles": "Kreise", "experts": "Experten", "more": "Mehr"}, "العربية": {"c": "ar", "nav": "التنقل الرئيسي", "skip": "انتقل إلى المحتوى الرئيسي", "today": "اليوم", "practice": "الممارسة", "learn": "التعلّم", "ask": "Ask Settle", "growth": "النمو", "circles": "الدوائر", "experts": "الخبراء", "more": "المزيد"}},dk=DK[th.lang]||DK.English;return{themeStyle:this.thStyle(),rootClass:(th.rm?"rm":"")+(th.size==="XL"?" bigtext":""),dirAttr:th.lang==="العربية"?"rtl":"ltr",langAttr:dk.c,dk:dk};}
+thPanel(){const th=this.state.th,P=this.thP(),cur=P[th.theme]||P.Dawn,Z=[["S","Small"],["M","Default"],["L","Large"],["XL","Largest"]];
+return{presets:Object.keys(P).map(n=>({name:n,on:th.theme===n,s1:P[n].bg,s2:P[n].accent,s3:P[n].brand,pick:()=>this.thSet({theme:n})})),
+accentVal:/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent:cur.accent,hasAccent:!!th.accent,onAccent:e=>this.thSet({accent:e.target.value}),clearAccent:()=>this.thSet({accent:""}),
+sizes:Z.map(z=>({label:z[1],on:th.size===z[0],pick:()=>this.thSet({size:z[0]})})),rmOn:!!th.rm,rmPick:()=>this.thSet({rm:!th.rm}),
+langs:["English","Español","Français","Deutsch","العربية"].map(l=>({label:l,on:th.lang===l,pick:()=>this.thSet({lang:l})}))};}
+//@/theme
+apDef(){return{gi:"Gentle",gl:"off",gs:"ask",gr:"open",gg:"none",gv:"Warm",gx:"secular"};}
+apPanel(explicit){const th=this.state.th,D=this.apDef();const cur=k=>explicit?th[k]:(th[k]||D[k]);
+const mk=(k,opts)=>opts.map(o=>({label:o[1],on:cur(k)===o[0],pick:()=>this.thSet({[k]:o[0]})}));
+const desc={Gentle:"Soft nudges and plenty of room. Nothing is pushed.",Steady:"Clear, kind suggestions, and a check on how it went.",Firm:"Direct and accountable. Pushes back kindly, never shames."};
+return{gi:mk("gi",[["Gentle","Gentle"],["Steady","Steady"],["Firm","Firm"]]),gl:mk("gl",[["on","Show them, always labelled"],["off","Leave them out"]]),gs:mk("gs",[["on","Suggest as we go"],["ask","Only when I ask"],["off","Never"]]),gr:mk("gr",[["open","When I open Settle"],["weekly","Weekly"],["daily","Daily, gently"]]),giDesc:desc[cur("gi")||"Gentle"],giName:th.gi||"Gentle",gg:mk("gg",[["fem","Feminine"],["masc","Masculine"],["neutral","Neutral"],["none","No preference"]]),gx:mk("gx",[["secular","Secular"],["gentle","Gentle-spiritual"],["deep","Deeply contemplative"]]),
+gv:["Warm","Clear","Low and slow"].map(v=>({label:v,on:cur("gv")===v,pick:()=>this.thSet({gv:v}),playing:this.state.vp===v,toggle:()=>this.setState({vp:this.state.vp===v?"":v}),playLabel:this.state.vp===v?"Stop sample":"Play sample"})),
+nameVal:th.gn||"",onName:e=>this.thSet({gn:String(e.target.value).slice(0,24)}),guideName:th.gn||"Settle",resetGuide:()=>this.thSet({gn:"",gg:"",gv:"",gx:""}),lensOn:(th.gl||"off")==="on",intakeOn:(th.gs||"ask")==="on",intakeMode:th.gs||"ask",resetAp:()=>this.thSet({gi:"",gl:"",gs:"",gr:""})};}
+constructor(p){super(p);this.state=Object.assign({th:this.thDef()},{mode:0,mic:false,micAsk:false,micOk:false,more:false,ap:false,q:0,nos:0,ack:"",undo:null,draft:"",msgs:[],pending:false,off:false,askQ:false,tradOnce:false});}
+toEnd(){setTimeout(()=>{try{const m=document.getElementById("main");if(m)m.scrollTop=m.scrollHeight;}catch(e){}},60);}
+cvReply(raw){const t=raw.toLowerCase(),has=r=>r.test(t);
+if(has(/hurt myself|kill myself|suicid|end my life|want to die|don't want to be here|self.?harm/))return{t:"What you've said matters, and I'm taking it seriously. Please contact [local crisis line] now. You don't have to explain anything. I can help you message someone you trust.",safety:true};
+if(has(/change my (approach|guide)/))return{t:"Of course. I've opened it for you. Nothing changes until you tap.",ap:true};
+if(has(/are you (a )?(human|real|person)|are you alive/))return{t:"No. I'm "+this.apPanel(false).guideName+", an AI. I have no body, no past and no feelings to report. I can listen closely and help with a next step, and you can ask me anything about how I work."};
+if(has(/chest|dizzy|diagnos|what's wrong with me|symptom|medication/))return{t:"I can't diagnose, and that is worth checking with a doctor soon. If it's happening now or getting worse, please call [local emergency number]. Want help writing down what you've noticed for the appointment?",safety:true};
+if(has(/\btired\b|exhaust|worn out|need rest/))return{t:"Rest counts. We can stop here. If you'd like, one slow breath first, or nothing at all.",breath:true};
+if(has(/lonely|alone|company|no one/))return{t:"That sounds lonely, and I'm glad you said it. I'm an AI, and I can keep you company for a while. If there's someone who'd be glad to hear from you, even a short message could help too. For now, shall we just sit with it?"};
+if(has(/switch off|can't sleep|mind won't|racing|sleep/)&&!has(/how sleep works/))return{t:"That sounds tiring, and you're not failing at anything. One long exhale with me? If you like, there's a quiet mode for the night: dim, short, nothing to finish.",breath:true};
+if(has(/how sleep works/))return{t:"Here's the short version, and we can go deeper if you like. Open the page, or tell me which part is on your mind.",learn:true};
+if(has(/a lot|awful|hard day|heavy|rough|bad day|boss|commute/))return{t:"That sounds like a heavy day. Do you want to tell me about it, or breathe first? Whenever you're ready, a call to a friend or a few minutes outside can do things I can't.",breath:true};
+if(has(/stuck|overwhelm|stress|anxious|can't cope|work/))return{t:"That sounds like a lot to carry. We can take it one small step at a time. Would a slow breath help first, or would you rather name the heaviest part?",breath:true};
+if(has(/good happened|got the job|proud|good news|i did it/))return{t:"That's lovely to hear. Who would be happiest to know? Tell someone who'd be glad, then come and tell me how it felt."};
+if(has(/breath|tension|ground/))return{t:"Good choice. I'll lead it and you can stop any time. Shall we begin?",breath:true};
+if(has(/sort my week|one thing|plan some rest|plan/))return{t:"Let's keep it to one small, kind step. What would feel doable today? Rest counts as a plan."};
+if(has(/handling stress|building habits/))return{t:"Happy to start with the short version. Is it more useful to know what it is, or what to try first?"};
+if(has(/thank/))return{t:"You're welcome. Take what's useful. The people in your life are worth a message too."};
+return{t:"Heard. Thank you for telling me. Would you like to say more, or start with one slow breath? You steer.",breath:true};}
+send(txt){const s=this.state,t=String(txt!==undefined?txt:(s.draft||"")).trim();
+if(!t){this.setState({ack:"Write a few words first, or tap a starter. There's no rush.",undo:null});return;}
+if(s.pending)return;
+if(s.off){this.setState({ack:"You're offline, so I can't reply yet. Your words are kept here.",undo:null});return;}
+this.setState({msgs:s.msgs.concat([{r:"u",t:t}]).slice(-8),draft:"",ack:"",undo:null,pending:true,askQ:false},()=>this.toEnd());
+clearTimeout(this._t);this._t=setTimeout(()=>{const c=this.state;if(!c.pending)return;const r=this.cvReply(t);this.setState({msgs:c.msgs.concat([{r:"g",t:r.t,breath:!!r.breath,safety:!!r.safety,learn:!!r.learn}]).slice(-8),pending:false,ap:r.ap?true:c.ap,more:r.ap?false:c.more},()=>this.toEnd());},1100);}
+renderVals(){
+const s=this.state;
+const M=[["Listen","I'm here. Tell me what's on your mind, as much or as little as you like. I won't rush you.",["Today was a lot","I can't switch off","Just want company"]],
+["Reflect","Let's look at it gently together. What's been taking up the most room in your head lately?",["What matters most?","I feel stuck","Something good happened"]],
+["Practise","Would a short practice help? I can guide you through something small, and you can stop any time.",["3-minute breath","Release tension","Ground me"]],
+["Learn","Pick a thread and I'll start with the short version, then go deeper if you like.",["How sleep works","Handling stress","Building habits"]],
+["Plan","Let's make one small, kind next step. What would feel doable today?",["Sort my week","One thing, not ten","Plan some rest"]]];
+const ap=this.apPanel(false),empty=s.msgs.length===0,tradMode=s.mode===2||s.mode===3;
+const o=Object.assign(this.thVals(),{opening:M[s.mode][1],starters:M[s.mode][2].map(t=>({label:t,say:()=>this.send(t)})),noMsgs:empty,hasMsgs:!empty,
+msgs:s.msgs.map(m=>({cls:m.r==="u"?"ubub msgin":"bubm msgin",isG:m.r==="g",text:m.t,breath:!!m.breath,safety:!!m.safety,learn:!!m.learn})),
+pending:s.pending,stopThinking:()=>{clearTimeout(this._t);this.setState({pending:false,ack:"Stopped. Your message is above. Say it again, or say something else.",undo:null});},
+draft:s.draft,onDraft:e=>this.setState({draft:e.target.value}),onKey:e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();this.send();}},sendDraft:()=>this.send(),sendOff:!(s.draft||"").trim(),
+offline:s.off,clearChat:()=>this.setState({prev:s.msgs,msgs:[],pending:false,ack:"Chat cleared from this screen.",undo:true}),
+hasUndo:!!s.undo,undo:()=>this.setState({msgs:s.prev||[],undo:null,ack:"Brought back."}),
+moreOpen:s.more,toggleMore:()=>this.setState({more:!s.more}),listening:s.mic,liveClass:s.mic?"live":"",micAsk:s.micAsk,micLabel:s.mic?"Stop listening":"Speak instead",
+toggleMic:()=>{if(s.mic)this.setState({mic:false,ack:"Stopped listening. Nothing was kept.",undo:null});else if(s.micOk)this.setState({mic:true,ack:""});else this.setState({micAsk:true});},
+micAllow:()=>this.setState({micAsk:false,micOk:true,mic:true,ack:""}),micNo:()=>this.setState({micAsk:false,ack:"Okay. Typing is just as good.",undo:null})});
+const IQ=[["What helps you wind down in the evening?",["A walk","Music","Quiet"]],["How do you like to be encouraged?",["Gently","Plainly","Directly"]],["What would make this week feel lighter?",["More rest","Less noise","A plan"]]];
+const qi=Math.min(s.q,2),TR={2:"In Ayurveda, slow, even breathing at the end of the day is traditionally described as settling a busy mind.",3:"In Traditional Chinese Medicine, late evening is described as a time for the body to gather and restore. Modern sleep science describes this differently."};
+const mode=ap.intakeMode,wantQ=(mode==="on"||s.askQ)&&mode!=="off";
+Object.assign(o,{guideName:ap.guideName,apOpen:s.ap,toggleAp:()=>this.setState({ap:!s.ap,more:false}),apName:ap.giName,apgi:ap.gi,apgl:ap.gl,apgs:ap.gs,apgr:ap.gr,giDesc:ap.giDesc,
+showAskQ:mode==="ask"&&!s.askQ&&empty&&s.q<3&&s.nos<3&&!s.micAsk,askQ:()=>this.setState({askQ:true}),
+showIntake:wantQ&&empty&&s.q<3&&s.nos<3,iq:IQ[qi][0],ia:IQ[qi][1].map(t=>({label:t,pick:()=>this.setState({q:s.q+1,askQ:false,ack:"Thanks. I'll use that in this chat only. Memory stays off unless you say so.",undo:null})})),
+iNot:()=>this.setState({q:s.q+1,nos:s.nos+1,askQ:false,undo:null,ack:s.nos+1>=3?"Okay. I'll stop suggesting questions. You can bring them back in Change my approach.":"Okay, I'll leave that."}),
+iNever:()=>{this.thSet({gs:"off"});this.setState({askQ:false,undo:null,ack:"Okay. I won't ask these. You can bring them back in Change my approach."});},
+hasAck:!!s.ack,ack:s.ack,
+showTrad:(ap.lensOn||s.tradOnce)&&empty&&tradMode,offerTrad:!ap.lensOn&&!s.tradOnce&&empty&&tradMode,tradShow:()=>this.setState({tradOnce:true}),tradText:TR[s.mode]||"",tradWhy:ap.lensOn?"":"Shown once because you asked. You can change this in Change my approach."});
+M.forEach((m,i)=>{o["md"+i]={on:s.mode===i,pick:()=>this.setState({mode:i,ack:"",undo:null,tradOnce:false})};});
+return o;
+}
+}
+</script>
+</body>
+</html>

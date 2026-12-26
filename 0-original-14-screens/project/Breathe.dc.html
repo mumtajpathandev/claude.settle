@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settle breathing practice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--nink);outline-offset:3px}
+.orb{animation:b 10s ease-in-out infinite}
+.halo{animation:b 10s ease-in-out infinite}
+.lin{animation:li 10s ease-in-out infinite}
+.lout{animation:lo 10s ease-in-out infinite}
+@keyframes b{0%,100%{transform:scale(.62)}40%{transform:scale(1)}50%{transform:scale(1)}}
+@keyframes li{0%{opacity:1}35%{opacity:1}45%,100%{opacity:0}}
+@keyframes lo{0%,44%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.orb,.halo,.lin,.lout{animation:none}.lin,.lout{display:none}.lst{display:block!important}}
+.rm *{animation:none!important;transition:none!important}
+.rm .lin,.rm .lout{display:none}.rm .lst{display:block!important}
+</style>
+</helmet>
+<div class="{{ rootClass }}" style="{{ themeStyle }}color:var(--ink);isolation:isolate;width:390px;height:844px;box-sizing:border-box;background:linear-gradient(180deg,var(--nbg1),var(--nbg2));color:var(--nink);display:flex;flex-direction:column;padding:24px 24px 32px;overflow:hidden">
+<header style="display:flex;justify-content:space-between;align-items:center">
+<a href="Mobile.dc.html" aria-label="Close and return" style="display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--nglass);color:var(--nink);text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--nink)" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<div style="text-align:center">
+<div style="font-family:Newsreader,Georgia,serif;font-size:calc(20px*var(--fs))">A quieter breath</div>
+<div style="font-size:calc(13px*var(--fs));color:var(--nmuted)">{{ mins }} min · gentle</div>
+</div>
+<span style="width:48px"></span>
+</header>
+
+<main style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px">
+<div style="position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center">
+<div class="halo" style="position:absolute;width:280px;height:280px;border-radius:50%;background:var(--nglass);animation-play-state:{{ playState }}"></div>
+<div class="orb" style="width:220px;height:220px;border-radius:50%;background:var(--orb);animation-play-state:{{ playState }}"></div>
+</div>
+<div role="status" aria-live="off" style="position:relative;height:40px;width:260px;text-align:center;font-family:Newsreader,Georgia,serif;font-size:calc(30px*var(--fs))">
+<span class="lin" style="position:absolute;inset:0;animation-play-state:{{ playState }}">Breathe in</span>
+<span class="lst" style="position:absolute;inset:0;display:none;font-size:calc(22px*var(--fs))">Breathe in, let it go</span>
+<span class="lout" style="position:absolute;inset:0;opacity:0;animation-play-state:{{ playState }}">Let it go</span>
+</div>
+<p style="margin:0;font-size:calc(14px*var(--fs));line-height:1.5;color:var(--nmuted);text-align:center;max-width:280px">Follow the circle, or just your own pace. You can stop any time.</p>
+</main>
+
+<div style="display:flex;flex-direction:column;gap:18px;align-items:center">
+<div role="group" aria-label="Length" style="display:flex;gap:8px">
+<sc-for list="{{lengths}}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="min-height:44px;min-width:64px;padding:0 16px;border-radius:999px;border:1.5px solid {{ l.border }};background:{{ l.bg }};color:{{ l.fg }};font-size:calc(14px*var(--fs));font-weight:500">{{ l.label }}</button>
+</sc-for>
+</div>
+<button onClick="{{ toggle }}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;width:200px;border-radius:999px;border:0;background:var(--nink);color:var(--nbg0);font-size:calc(16px*var(--fs));font-weight:600">{{ playLabel }}</button>
+<div style="font-size:calc(12px*var(--fs));color:var(--nmuted);text-align:center;line-height:1.5">Seated or lying down · eyes open or closed · stop if you feel dizzy</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dawn","Lotus","Moonlight","Forest","Ocean","Ember"],"default":"Dawn","section":"Theme"},"accent":{"editor":"color","default":"","section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+thDef(){const p=this.props||{};return{theme:p.theme||"Dawn",accent:p.accent||"",mode:"light",size:"M",rm:false};}
+thSet(o){const th=Object.assign({},this.state.th,o);this.setState({th:th});try{localStorage.setItem("settle.theme",JSON.stringify(th));}catch(e){}}
+componentDidMount(){try{const s=JSON.parse(localStorage.getItem("settle.theme")||"null");if(s&&s.theme)this.setState({th:Object.assign(this.thDef(),s)});}catch(e){}}
+componentDidUpdate(q){if(q.theme!==this.props.theme||q.accent!==this.props.accent){const o={};if(this.props.theme)o.theme=this.props.theme;o.accent=this.props.accent||"";this.thSet(o);}}
+thVars(th){
+const P={
+Dawn:{bg:"#FAF4E8",bg2:"#F3EADA",panel:"#FFFCF6",ink:"#23302B",muted:"#566159",line:"#E8DDC8",brand:"#2F5D58",acc:"#C99A4B",t:["#DDEBE3","#F6DFCF","#DCE8EC","#E8E1F0","#F5E7BF"],dk:"#13201F",ns:"#2F5D58"},
+Lotus:{bg:"#FBF1F0",bg2:"#F5E4E4",panel:"#FFFAF9",ink:"#33232E",muted:"#6A5560",line:"#EBD7D8",brand:"#6B3A5E",acc:"#C9889B",t:["#F4DCE0","#F6E3D0","#E6DDF0","#DDE8EC","#F3E6C3"],dk:"#1F1420",ns:"#6B3A5E"},
+Moonlight:{d:1,bg:"#12142B",bg2:"#0D0F22",panel:"#1C1F3D",ink:"#ECEAF7",muted:"#A9ADCB",line:"#2E3260",brand:"#C9CCEB",acc:"#E3C887",t:["#232C55","#33294B","#1F3550","#2F2B58","#3B3550"],ns:"#2A2E66"},
+Forest:{bg:"#EEF1E8",bg2:"#E3E9DA",panel:"#F8FAF4",ink:"#1D2B21",muted:"#4F5E52",line:"#D3DBC8",brand:"#2C5A3A",acc:"#A8A55A",t:["#DCE8D2","#EEE2CC","#D6E6E0","#E4E3D2","#EDE6BD"],dk:"#101A13",ns:"#2C5A3A"},
+Ocean:{bg:"#EDF4F6",bg2:"#E0ECF0",panel:"#F8FCFD",ink:"#17303A",muted:"#4A6068",line:"#CFE0E5",brand:"#1F5F7A",acc:"#5FAFBE",t:["#D6EBEF","#E8E3F2","#DDEBF5","#DCEDE3","#F0E8CF"],dk:"#0E1D26",ns:"#1F5F7A"},
+Ember:{bg:"#F8EEE5",bg2:"#F0E0D2",panel:"#FFF9F3",ink:"#33231C",muted:"#6A5247",line:"#E8D3C2",brand:"#9A4A2A",acc:"#D9923F",t:["#F6DCCB","#F3E6C3","#EEDDE0","#E6E3D2","#F2D9C4"],dk:"#1F1410",ns:"#8A4326"}
+};
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mx=(a,b,t)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");};
+const Lm=c=>{const r=hx(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r[0]+.7152*r[1]+.0722*r[2];};
+const cr=(a,b)=>{const p=Lm(a),q=Lm(b);return(Math.max(p,q)+.05)/(Math.min(p,q)+.05);};
+const fit=(c,bs,dk,min)=>{let x=c,i=0;while(i++<40&&Math.min(...bs(x).map(b=>cr(x,b)))<min)x=mx(x,dk?"#FFFFFF":"#000000",.06);return x;};
+const base=P[th.theme]||P.Dawn;
+let dark=!!base.d;
+if(!dark&&th.mode==="dark")dark=true;
+if(!dark&&th.mode==="auto"){try{dark=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}}
+let p=base;
+if(dark&&!base.d){const k=base.dk,W="#FFFFFF",ink=mx(base.bg,W,.7);p={bg:k,bg2:mx(k,"#000000",.35),panel:mx(k,W,.07),ink:ink,muted:mx(ink,k,.3),line:mx(k,W,.16),brand:mx(base.brand,W,.55),acc:mx(base.acc,W,.1),t:base.t.map(c=>mx(c,k,.78)),ns:base.ns};}
+const acc=/^#[0-9a-fA-F]{6}$/.test(th.accent||"")?th.accent.toLowerCase():"";
+const soft=b=>mx(b,p.panel,dark?.78:.86);
+const tAll=[p.panel,p.bg,p.bg2].concat(p.t);
+const glow=mx(acc||p.acc,p.bg,dark?.86:.7),glow2=mx(p.t[3],p.bg,.4);
+const sf=b=>tAll.concat([soft(b),glow,glow2]);
+const brand=fit(acc||p.brand,b=>sf(b).concat([soft(b)]),dark,4.5);
+const muted=fit(p.muted,()=>tAll.concat([soft(brand),glow,glow2]),dark,4.5);
+const ink=fit(p.ink,()=>tAll.concat([soft(brand),glow,glow2]),dark,7);
+const pk=c=>[p.panel,p.bg,ink,"#FFFFFF","#0B0F14"].find(x=>cr(x,c)>=4.5)||(cr("#FFFFFF",c)>cr("#0B0F14",c)?"#FFFFFF":"#0B0F14");
+let edge=p.line,e=0;while(e<=1&&Math.min(cr(edge,p.panel),cr(edge,p.bg))<3){e+=.04;edge=mx(p.panel,ink,e);}
+const dgr=fit(dark?"#F2A58F":"#8A3A27",()=>[p.panel,p.bg,p.t[1]],dark,4.5);
+const ns=acc||p.ns,nink="#F4F1EA",nf=c=>fit(c,()=>[nink],false,9);
+const n2=nf(mx(ns,"#000000",.52)),n1=nf(mx(ns,"#000000",.8)),n0=nf(mx(ns,"#000000",.86));
+const nmuted=fit(mx(nink,n2,.3),()=>[n0,n1,n2],true,4.5);
+const nacc=mx(ns,"#FFFFFF",.6);
+let nline=mx(n2,nink,.3),q=0;while(q++<20&&Math.min(cr(nline,n0),cr(nline,n1))<3)nline=mx(nline,nink,.1);
+const v={"--bg":p.bg,"--bg2":p.bg2,"--panel":p.panel,"--ink":ink,"--ink2":mx(ink,muted,.45),"--muted":muted,"--line":p.line,"--edge":edge,
+"--brand":brand,"--on-brand":pk(brand),"--brand-soft":soft(brand),"--accent":acc||p.acc,
+"--t1":p.t[0],"--t2":p.t[1],"--t3":p.t[2],"--t4":p.t[3],"--t5":p.t[4],
+"--danger":dgr,"--danger-bg":dgr,"--on-danger":pk(dgr),
+"--glow":glow,"--glow2":glow2,
+"--hero":"linear-gradient(160deg,"+p.t[0]+","+p.t[3]+")",
+"--orb":"radial-gradient(circle at 35% 30%,"+mx(p.panel,"#FFFFFF",.4)+","+mx(acc||p.acc,p.panel,.45)+" 60%,"+mx(brand,p.panel,.35)+")",
+"--shadow":dark?"#00000066":ink+"2E",
+"--nbg0":n0,"--nbg1":n1,"--nbg2":n2,"--nink":nink,"--nmuted":nmuted,"--nline":nline,"--nacc":nacc,"--nglass":"#FFFFFF1F","--nwarm":"#F2D7C7",
+"--moon":"radial-gradient(circle at 35% 30%,#EDE7D3,#B9B79F 65%,#7E8571)",
+"--fs":({S:.92,M:1,L:1.15,XL:1.3})[th.size]||1};
+return v;
+}
+thStyle(){const th=this.state.th,v=this.thVars(th);let s="";for(const k in v)s+=k+":"+v[k]+";";return s;}
+thClass(){return this.state.th.rm?"rm":"";}
+
+constructor(p){super(p);this.state={th:this.thDef(),mins:5,paused:false};}
+renderVals(){
+const m=this.state.mins,p=this.state.paused;
+return{themeStyle:this.thStyle(),rootClass:this.thClass(),
+mins:m,
+playState:p?"paused":"running",
+playLabel:p?"Resume":"Pause",
+toggle:()=>this.setState({paused:!p}),
+lengths:[3,5,10].map(x=>({label:x+" min",on:x===m,bg:x===m?"var(--nink)":"transparent",fg:x===m?"var(--nbg0)":"var(--nink)",border:x===m?"var(--nink)":"var(--nline)",pick:()=>this.setState({mins:x})}))
+};
+}
+}
+</script>
+</body>
+</html>

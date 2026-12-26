@@ -1,0 +1,200 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Artboard-v4s5.dc.html": {
+   "h": 600,
+   "handmade": true,
+   "page": "page-3veytd",
+   "title": "Artboard 1",
+   "w": 800,
+   "x": 0,
+   "y": 0
+  },
+  "Breathe.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Practice \u2014 breathe",
+   "w": 390,
+   "x": 1990,
+   "y": 0
+  },
+  "Guide.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Guide & memory consent",
+   "w": 1440,
+   "x": 0,
+   "y": 1460
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 1340,
+   "is_interactive": true,
+   "title": "Home \u2014 desktop",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Mobile.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Home \u2014 mobile",
+   "w": 390,
+   "x": 1520,
+   "y": 0
+  },
+  "Onboarding.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Onboarding \u2014 first run",
+   "w": 1440,
+   "x": 1520,
+   "y": 1460
+  },
+  "Library.dc.html": {
+   "expand": "fill",
+   "h": 1470,
+   "is_interactive": true,
+   "title": "Practice studio",
+   "w": 1440,
+   "x": 0,
+   "y": 2480
+  },
+  "Learn.dc.html": {
+   "expand": "fill",
+   "h": 1160,
+   "is_interactive": true,
+   "title": "Learn \u2014 knowledge library",
+   "w": 1440,
+   "x": 1520,
+   "y": 2480
+  },
+  "Growth.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "title": "Growth",
+   "w": 1440,
+   "x": 0,
+   "y": 4070
+  },
+  "Circles.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "title": "Circles \u2014 community",
+   "w": 1440,
+   "x": 1520,
+   "y": 4070
+  },
+  "Experts.dc.html": {
+   "expand": "fill",
+   "h": 1200,
+   "is_interactive": true,
+   "title": "Experts and booking",
+   "w": 1440,
+   "x": 0,
+   "y": 5390
+  },
+  "Settings.dc.html": {
+   "expand": "fill",
+   "h": 1780,
+   "is_interactive": true,
+   "title": "Privacy and settings",
+   "w": 1440,
+   "x": 1520,
+   "y": 5390
+  },
+  "Companion.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Companion \u2014 Ask Settle",
+   "w": 390,
+   "x": 0,
+   "y": 6900
+  },
+  "Night.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Night mode",
+   "w": 390,
+   "x": 470,
+   "y": 6900
+  },
+  "Safety.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "title": "Safety and support",
+   "w": 390,
+   "x": 940,
+   "y": 6900
+  },
+  "Theme.dc.html": {
+   "expand": "fill",
+   "h": 1400,
+   "is_interactive": true,
+   "title": "Theme and appearance",
+   "w": 1440,
+   "x": 1520,
+   "y": 6900
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-24T09:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "t1": {
+   "kind": "title1",
+   "maxW": 2380,
+   "text": "Settle \u2014 a calm, guided UI",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "t2": {
+   "kind": "title1",
+   "maxW": 1280,
+   "text": "The companion \u2014 always there, never pushy",
+   "w": 240,
+   "x": 0,
+   "y": 6640
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Mobile.dc.html",
+  "Breathe.dc.html",
+  "Guide.dc.html",
+  "Onboarding.dc.html",
+  "Library.dc.html",
+  "Learn.dc.html",
+  "Growth.dc.html",
+  "Circles.dc.html",
+  "Experts.dc.html",
+  "Settings.dc.html",
+  "Theme.dc.html",
+  "Companion.dc.html",
+  "Night.dc.html",
+  "Safety.dc.html",
+  "Artboard-v4s5.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
+  },
+  {
+   "id": "page-3veytd",
+   "name": "Page 2"
+  }
+ ],
+ "title": "Settle UI design"
+}

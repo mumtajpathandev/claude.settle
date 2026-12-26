@@ -1,0 +1,232 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T10:00:00Z"
+ },
+ "title": "Settle — B · Moonlit Sanctuary",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2660,
+   "title": "1 · Home (desktop)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Mobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Home (mobile)",
+   "is_interactive": true
+  },
+  "Breathe.dc.html": {
+   "x": 1990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 · Practice: breathe",
+   "is_interactive": true
+  },
+  "Guide.dc.html": {
+   "x": 0,
+   "y": 3040,
+   "w": 1440,
+   "h": 1120,
+   "title": "4 · Guide and memory consent",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Companion.dc.html": {
+   "x": 1520,
+   "y": 3040,
+   "w": 390,
+   "h": 844,
+   "title": "12 · Companion: Ask Settle",
+   "is_interactive": true
+  },
+  "Night.dc.html": {
+   "x": 1990,
+   "y": 3040,
+   "w": 390,
+   "h": 844,
+   "title": "13 · Night mode",
+   "is_interactive": true
+  },
+  "Onboarding.dc.html": {
+   "x": 0,
+   "y": 4540,
+   "w": 1440,
+   "h": 1240,
+   "title": "5 · Onboarding",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Safety.dc.html": {
+   "x": 1520,
+   "y": 4540,
+   "w": 390,
+   "h": 844,
+   "title": "14 · Safety",
+   "is_interactive": true
+  },
+  "Library.dc.html": {
+   "x": 0,
+   "y": 6160,
+   "w": 1440,
+   "h": 1390,
+   "title": "6 · Practice studio",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Learn.dc.html": {
+   "x": 1520,
+   "y": 6160,
+   "w": 1440,
+   "h": 1060,
+   "title": "7 · Learn: how sleep works",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Growth.dc.html": {
+   "x": 0,
+   "y": 7930,
+   "w": 1440,
+   "h": 1327,
+   "title": "8 · Growth",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Circles.dc.html": {
+   "x": 1520,
+   "y": 7930,
+   "w": 1440,
+   "h": 1458,
+   "title": "9 · Circles",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Experts.dc.html": {
+   "x": 0,
+   "y": 9768,
+   "w": 1440,
+   "h": 1190,
+   "title": "10 · Experts and booking",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Settings.dc.html": {
+   "x": 1520,
+   "y": 9768,
+   "w": 1440,
+   "h": 4200,
+   "title": "11 · Privacy and settings",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Direction.dc.html": {
+   "x": 0,
+   "y": 14348,
+   "w": 1440,
+   "h": 4800,
+   "title": "15 · Direction board and playground",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MainAr.dc.html": {
+   "x": 2460,
+   "y": 0,
+   "w": 1440,
+   "h": 2760,
+   "title": "1b · Home, Arabic (RTL)",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "MobileAr.dc.html": {
+   "x": 3980,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2b · Home mobile, Arabic (RTL)",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Mobile.dc.html",
+  "MainAr.dc.html",
+  "MobileAr.dc.html",
+  "Breathe.dc.html",
+  "Guide.dc.html",
+  "Companion.dc.html",
+  "Night.dc.html",
+  "Onboarding.dc.html",
+  "Safety.dc.html",
+  "Library.dc.html",
+  "Learn.dc.html",
+  "Growth.dc.html",
+  "Circles.dc.html",
+  "Experts.dc.html",
+  "Settings.dc.html",
+  "Direction.dc.html"
+ ],
+ "notes": {
+  "t0": {
+   "kind": "title1",
+   "x": 0,
+   "y": -280,
+   "maxW": 4370,
+   "text": "Home and presence"
+  },
+  "t1": {
+   "kind": "title1",
+   "x": 0,
+   "y": 2760,
+   "maxW": 2380,
+   "text": "Conversation and care"
+  },
+  "t2": {
+   "kind": "title1",
+   "x": 0,
+   "y": 4260,
+   "maxW": 1910,
+   "text": "First run and safety"
+  },
+  "t3": {
+   "kind": "title1",
+   "x": 0,
+   "y": 5880,
+   "maxW": 2960,
+   "text": "Practise and learn"
+  },
+  "t4": {
+   "kind": "title1",
+   "x": 0,
+   "y": 7650,
+   "maxW": 2960,
+   "text": "Grow and belong"
+  },
+  "t5": {
+   "kind": "title1",
+   "x": 0,
+   "y": 9488,
+   "maxW": 2960,
+   "text": "Book and set it up"
+  },
+  "t6": {
+   "kind": "title1",
+   "x": 0,
+   "y": 14068,
+   "maxW": 1440,
+   "text": "The design language"
+  }
+ },
+ "designSystems": []
+}
