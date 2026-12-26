@@ -1,0 +1,9 @@
+/* fallback — styles specific to this screen */
+.tx{fill:var(--ink);font:600 11px 'Instrument Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.gl{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dm{grid-template-columns:minmax(64px,auto) minmax(0,1fr) 48px}
+.dots{display:inline-flex;gap:4px;align-items:center;height:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--at);opacity:.8;animation:r4dot 1.2s ease-in-out infinite}
+.fb .flat{padding:20px 22px;margin-bottom:18px}
+.stp{display:inline-flex;align-items:center;gap:8px;padding:0 14px;min-height:32px;border-radius:999px;border:1px solid var(--ln2);background:var(--bg2);font-size:calc(13px*var(--z));font-weight:600;letter-spacing:.04em}
+.stp i{width:8px;height:8px;border-radius:50%;background:var(--at);display:inline-block}

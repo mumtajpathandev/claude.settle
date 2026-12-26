@@ -1,0 +1,19 @@
+/* guide — styles specific to this screen */
+.chat{flex:1 1 640px;max-width:860px;display:flex;flex-direction:column;min-height:700px;padding:0;overflow:hidden}
+.chath{display:flex;align-items:center;gap:16px;padding:22px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.av{width:52px;height:52px;flex:none;box-shadow:0 0 0 7px var(--glow2),0 0 40px 4px var(--glow);animation:breathe 8s ease-in-out infinite}
+.msgs{flex:1;padding:28px;display:flex;flex-direction:column;gap:18px}
+.bub{max-width:560px;padding:18px 22px;border-radius:26px;font-size:var(--f-md);line-height:1.55}
+.bub.me{align-self:flex-end;background:var(--brand-soft);color:var(--ink);border-end-end-radius:8px}
+.bub.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-end-start-radius:8px;box-shadow:0 18px 40px -30px var(--shadow)}
+.consent{align-self:flex-start;max-width:600px;padding:24px 26px;border-radius:30px;background:linear-gradient(180deg,var(--w1),var(--panel));border:1.5px solid var(--ring);box-shadow:0 0 0 8px var(--glow2),0 30px 60px -30px var(--glow);animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+.consent q{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:var(--f-xl);line-height:1.2;margin:10px 0 10px;quotes:none}
+.composer{padding:18px 28px 24px;border-top:1px solid var(--line)}
+.cbar{display:flex;gap:10px;align-items:center}
+.cbar .field{border-radius:999px}
+.send{width:52px;height:52px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;color:var(--on-accent);background:linear-gradient(180deg,var(--accent-hi),var(--accent));box-shadow:0 12px 26px -10px var(--glow)}
+.ledger{flex:0 1 420px;min-width:300px;padding:28px;display:flex;flex-direction:column;gap:18px;align-self:stretch}
+.mstate{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:24px;background:var(--bg2)}
+.mem{padding:16px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio .btn{padding:0 8px;font-size:var(--f-sm)}

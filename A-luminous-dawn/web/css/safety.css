@@ -1,0 +1,17 @@
+/* safety — styles specific to this screen */
+.sflex{display:flex;flex-direction:column;gap:10px}
+.sc{display:flex;flex-direction:column;gap:2px;padding:15px 20px;border-radius:28px;text-decoration:none;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 20px 40px -32px var(--shadow);transition:transform .25s}
+.sc:hover{transform:translateY(-2px)}
+.sc small{font-size:var(--f-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink2)}
+.sc b{font-family:var(--serif);font-size:var(--f-xl);font-weight:600;line-height:1.15}
+.sc.em{background:var(--danger);color:var(--on-danger);border-color:var(--danger)}
+.sc.em small{color:var(--on-danger)}
+.sc.em b{font-size:var(--f-xl)}
+.sc.stay{background:linear-gradient(160deg,var(--w1),var(--panel))}
+.sh{position:relative;padding:0 4px 14px}
+.sh .rings{position:absolute;right:-90px;top:-70px;width:260px;height:260px;pointer-events:none;opacity:.8}
+button.sc{width:100%;text-align:start;font:inherit;cursor:pointer}
+.spanel{margin:-2px 8px 4px;padding:14px 18px;border-radius:22px;background:var(--w1);color:var(--ink);font-size:var(--f-sm);animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+.spanel .field{min-height:0}
+.sc:active{transform:scale(.99)}
+.sc[aria-expanded="true"]{border-color:var(--brand);box-shadow:0 0 0 4px var(--glow2)}

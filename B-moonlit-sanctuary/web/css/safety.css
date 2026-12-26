@@ -1,0 +1,24 @@
+/* safety — styles specific to this screen */
+.edge{position:absolute;height:0;border-top:1px solid var(--line);transform-origin:0 0;opacity:.9}
+.edge.hot{border-top-color:var(--gold);box-shadow:0 0 10px var(--halo)}
+.node b{font-size:calc(.75rem*var(--fs));font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.node i.ln{font-style:italic;font-family:'Newsreader',serif;font-size:calc(.9375rem*var(--fs));color:var(--ink2)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:22px;border:1px solid var(--line);background:var(--glassB)}
+.lab{font-size:calc(.75rem*var(--fs));letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:8px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;flex:none;background:var(--glassB)}
+.back:hover{border-color:var(--gold)}
+.pg-h{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.note{padding:14px 18px;border-radius:18px;background:var(--glassB);border:1px solid var(--line);color:var(--ink2);font-size:calc(.9375rem*var(--fs))}
+.phase-row .chip[aria-pressed="true"]{position:relative}
+.sh{display:flex;align-items:center;gap:12px;padding:16px 16px 8px;position:relative;z-index:3}
+.sc{padding:8px 20px 28px;display:flex;flex-direction:column;gap:14px}
+.sbig{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:26px;background:var(--danger);color:var(--on-danger);box-shadow:0 20px 50px -20px var(--danger)}
+.sbig:hover{filter:brightness(1.05)}
+.sbig .k{font-size:calc(.75rem*var(--fs));letter-spacing:.2em;font-weight:500}
+.sbig .v{font-family:'Newsreader',serif;font-style:italic;font-size:calc(1.625rem*var(--fs));line-height:1.2}
+.sopt{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border-radius:26px;transition:border-color .3s}
+.sopt:hover{border-color:var(--gold)}
+.sopt .k{font-size:calc(.75rem*var(--fs));letter-spacing:.2em;font-weight:500;color:var(--gold)}
+.sopt .v{font-weight:500;font-size:calc(1.0625rem*var(--fs))}
+.sopt .d{color:var(--ink2);font-size:calc(.875rem*var(--fs))}
+.so{width:44px;height:44px;flex:none}

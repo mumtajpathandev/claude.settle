@@ -1,0 +1,24 @@
+/* growth — styles specific to this screen */
+.edge{position:absolute;height:0;border-top:1px solid var(--line);transform-origin:0 0;opacity:.9}
+.edge.hot{border-top-color:var(--gold);box-shadow:0 0 10px var(--halo)}
+.node b{font-size:calc(.75rem*var(--fs));font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.node i.ln{font-style:italic;font-family:'Newsreader',serif;font-size:calc(.9375rem*var(--fs));color:var(--ink2)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:22px;border:1px solid var(--line);background:var(--glassB)}
+.lab{font-size:calc(.75rem*var(--fs));letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:8px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;flex:none;background:var(--glassB)}
+.back:hover{border-color:var(--gold)}
+.pg-h{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.note{padding:14px 18px;border-radius:18px;background:var(--glassB);border:1px solid var(--line);color:var(--ink2);font-size:calc(.9375rem*var(--fs))}
+.phase-row .chip[aria-pressed="true"]{position:relative}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:var(--s5)}
+.vals{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.val{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--glassB);font-family:'Newsreader',serif;font-style:italic;font-size:calc(1.25rem*var(--fs))}
+.val::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--halo-s)}
+.goal{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 0;border-top:1px solid var(--line)}
+.goal:first-of-type{border-top:0}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button{min-height:40px;min-width:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink2);font:400 calc(.9375rem*var(--fs)) 'Outfit',sans-serif;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);font-weight:500}
+.dm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:22px}
+.dm label{font-size:calc(.75rem*var(--fs));letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;display:block;margin-bottom:8px}

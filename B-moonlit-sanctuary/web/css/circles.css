@@ -1,0 +1,21 @@
+/* circles — styles specific to this screen */
+.edge{position:absolute;height:0;border-top:1px solid var(--line);transform-origin:0 0;opacity:.9}
+.edge.hot{border-top-color:var(--gold);box-shadow:0 0 10px var(--halo)}
+.node b{font-size:calc(.75rem*var(--fs));font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.node i.ln{font-style:italic;font-family:'Newsreader',serif;font-size:calc(.9375rem*var(--fs));color:var(--ink2)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:22px;border:1px solid var(--line);background:var(--glassB)}
+.lab{font-size:calc(.75rem*var(--fs));letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-top:8px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;flex:none;background:var(--glassB)}
+.back:hover{border-color:var(--gold)}
+.pg-h{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.note{padding:14px 18px;border-radius:18px;background:var(--glassB);border:1px solid var(--line);color:var(--ink2);font-size:calc(.9375rem*var(--fs))}
+.phase-row .chip[aria-pressed="true"]{position:relative}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:var(--s5);align-items:start}
+@media (max-width:1180px){.cl{grid-template-columns:minmax(0,1fr)}}
+.circ{display:flex;flex-direction:column;gap:16px;padding:28px 30px}
+.cost{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:calc(.8125rem*var(--fs));letter-spacing:.04em;white-space:nowrap}
+.rules{padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--glassB);font-size:calc(.9375rem*var(--fs))}
+.vis{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:calc(.875rem*var(--fs))}
+.mem{display:flex;gap:-8px}
+.mem i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--edge);background:var(--panel);margin-inline-end:-6px}
+.rep{padding:16px 18px;border-radius:18px;border:1px solid var(--danger);display:flex;flex-direction:column;gap:12px;font-size:calc(.9375rem*var(--fs))}

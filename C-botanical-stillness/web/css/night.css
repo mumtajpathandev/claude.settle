@@ -1,0 +1,9 @@
+/* night — styles specific to this screen */
+.rt[data-theme="Moss & Clay"]{--bg:#171B17;--bg2:#101410;--pn:#202620;--ink:#E4E0D2;--mu:#A9AD9B;--ln:#2F372F;--ln2:#778171;--br:#9FB887;--onbr:#161D12;--bt:#AEC596;--ac:#D98B66;--onac:#2A140A;--at:#E39C7B;--t1:#27322A;--t2:#352A22;--t3:#292D26}/* board-specific palette */
+.tx{fill:var(--ink);font:600 11px 'Instrument Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.gl{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dm{grid-template-columns:minmax(64px,auto) minmax(0,1fr) 48px}
+.dots{display:inline-flex;gap:4px;align-items:center;height:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--at);opacity:.8;animation:r4dot 1.2s ease-in-out infinite}
+.nl{min-height:48px}
+.f-ik{fill:var(--ink)}

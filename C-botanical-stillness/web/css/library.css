@@ -1,0 +1,11 @@
+/* library — styles specific to this screen */
+.tx{fill:var(--ink);font:600 11px 'Instrument Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.gl{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dm{grid-template-columns:minmax(64px,auto) minmax(0,1fr) 48px}
+.dots{display:inline-flex;gap:4px;align-items:center;height:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--at);opacity:.8;animation:r4dot 1.2s ease-in-out infinite}
+.pc{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pc .ill{position:relative;height:150px;background:var(--bg2);border-bottom:1px solid var(--ln)}
+.pc .ill i{position:absolute;display:block}
+.pc .nm{position:absolute;inset-inline-end:18px;bottom:10px;font:400 calc(46px*var(--z))/1 'Young Serif',Georgia,serif;color:var(--at)}
+.sf{display:flex;gap:10px;align-items:flex-start;padding-top:14px;margin-top:14px;border-top:1px solid var(--ln)}
